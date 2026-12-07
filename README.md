@@ -107,8 +107,8 @@ phone keeps running and the Mac still shows everything. Turn it off in Settings.
 
 ### How is DroidMirror different from scrcpy?
 scrcpy is an excellent command-line tool and DroidMirror uses its phone-side server. DroidMirror replaces the
-desktop side with a native Mac app: QR and code pairing, automatic USB-to-Wi-Fi, reconnects, Caffeine, a
-menu bar icon, settings and a Mac-style window.
+desktop side with a native Mac app: QR and code pairing, automatic USB-to-Wi-Fi, reconnects, Caffeine,
+settings and a Mac-style window.
 
 ### Which Android phones work?
 Any Android phone or tablet running Android 5 or later with Developer options enabled (Samsung, Pixel, Xiaomi,

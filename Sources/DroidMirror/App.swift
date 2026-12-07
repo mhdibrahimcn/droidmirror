@@ -4,7 +4,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     var model: AppModel?
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
     func applicationWillTerminate(_ notification: Notification) {
         MainActor.assumeIsolated { model?.session?.stop() }
@@ -31,13 +31,6 @@ struct DroidMirrorApp: App {
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
         .commands { MirrorCommands(model: model) }
-
-        MenuBarExtra {
-            MenuBarContent(model: model)
-        } label: {
-            Image(systemName: model.phase == .mirroring ? "smartphone" : "smartphone")
-                .symbolVariant(model.phase == .mirroring ? .fill : .none)
-        }
 
         Settings { SettingsView() }
     }
@@ -74,38 +67,5 @@ struct MirrorCommands: Commands {
             Button("Smaller") { model.scale = max(model.scale - 0.1, 0.6) }.keyboardShortcut("-")
             Button("Actual Size") { model.scale = 1 }.keyboardShortcut("0")
         }
-    }
-}
-
-struct MenuBarContent: View {
-    @ObservedObject var model: AppModel
-    @Environment(\.openWindow) private var openWindow
-
-    var body: some View {
-        if model.phase == .mirroring {
-            Text("Mirroring \(model.deviceName)")
-            Button("Disconnect") { model.disconnect() }
-        } else {
-            ForEach(model.devices) { d in
-                Button("Connect to \(d.displayName)") {
-                    model.connect(d)
-                    show()
-                }
-            }
-            Button("Pair New Phone…") {
-                model.beginPairing()
-                show()
-            }
-        }
-        Divider()
-        Button("Show Window") { show() }
-        SettingsLink { Text("Settings…") }
-        Divider()
-        Button("Quit DroidMirror") { NSApp.terminate(nil) }.keyboardShortcut("q")
-    }
-
-    private func show() {
-        openWindow(id: "main")
-        NSApp.activate(ignoringOtherApps: true)
     }
 }

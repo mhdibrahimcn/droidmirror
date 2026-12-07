@@ -112,7 +112,7 @@
         { "@type": "Question", "name": "Is my phone screen sent over the internet?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Video, audio and input travel only between the phone and the Mac, over your local network or a USB cable. DroidMirror has no accounts, servers or analytics." } },
         { "@type": "Question", "name": "Is DroidMirror a GUI for scrcpy on Mac?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It runs the scrcpy server on the phone but replaces the desktop side with its own native Mac app: QR and pairing-code setup, automatic USB to Wi-Fi, auto-reconnect, Caffeine mode, a menu bar icon and a Mac-style window." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "It runs the scrcpy server on the phone but replaces the desktop side with its own native Mac app: QR and pairing-code setup, automatic USB to Wi-Fi, auto-reconnect, Caffeine mode and a Mac-style window." } },
         { "@type": "Question", "name": "Which Android phones and Macs does DroidMirror support?",
           "acceptedAnswer": { "@type": "Answer", "text": "Android 5 or later with Developer options turned on; wireless pairing and audio need Android 11 or later. Macs with Intel or Apple silicon running macOS 14 Sonoma or later." } }
       ]
@@ -664,7 +664,7 @@ footer small { font-size: 13px; line-height: 1.6; }
         <li><span class="ic"><svg aria-hidden="true"><use href="#i-drop"/></svg></span><div><h3>Drop files onto the phone</h3><p>Drag a file onto the window to send it to Downloads. Drop an APK and it installs.</p></div></li>
         <li><span class="ic"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><div><h3>Caffeine</h3><p>Keeps the phone and the Mac awake while you mirror, then gives the phone back its own screen timeout.</p></div></li>
         <li><span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Click to wake</h3><p>A sleeping phone shows a lock card in the window. One click wakes it to its lock screen.</p></div></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span><div><h3>Light on your Mac</h3><p>A native SwiftUI app using about 36 MB of memory, with a menu bar icon and no background helpers.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span><div><h3>Light on your Mac</h3><p>A native SwiftUI app using about 36 MB of memory, with no background helpers.</p></div></li>
       </ul>
     </div>
   </section>
@@ -803,7 +803,7 @@ footer small { font-size: 13px; line-height: 1.6; }
       <table class="ctable">
         <thead><tr><th scope="col">On a Mac</th><th scope="col">DroidMirror</th><th scope="col">scrcpy</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Mac window, menu bar icon and settings</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Yes</td><td>Command line</td></tr>
+          <tr><th scope="row">Mac window and settings</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Yes</td><td>Command line</td></tr>
           <tr><th scope="row">Pair by QR code or pairing code</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Yes</td><td>Separate adb steps</td></tr>
           <tr><th scope="row">USB to Wi&#8209;Fi switch</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Automatic</td><td>Manual</td></tr>
           <tr><th scope="row">Reconnect after Wi&#8209;Fi drops</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Automatic</td><td>Restart it</td></tr>
@@ -863,7 +863,7 @@ cp -R build/DroidMirror.app /Applications/">Copy commands</button>
         <details><summary>Is my phone screen sent over the internet?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
           <p>No. Video, audio and input travel only between the phone and the Mac, over your local network or a USB cable. DroidMirror has no accounts, servers or analytics.</p></details>
         <details><summary>Is DroidMirror a GUI for scrcpy on Mac?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <p>It runs the scrcpy server on the phone but replaces the desktop side with its own native Mac app: QR and pairing-code setup, automatic USB to Wi&#8209;Fi, auto-reconnect, Caffeine mode, a menu bar icon and a Mac-style window.</p></details>
+          <p>It runs the scrcpy server on the phone but replaces the desktop side with its own native Mac app: QR and pairing-code setup, automatic USB to Wi&#8209;Fi, auto-reconnect, Caffeine mode and a Mac-style window.</p></details>
         <details><summary>Which Android phones and Macs does DroidMirror support?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
           <p>Android 5 or later with Developer options turned on; wireless pairing and audio need Android 11 or later. Macs with Intel or Apple silicon running macOS 14 Sonoma or later.</p></details>
       </div>
