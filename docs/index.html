@@ -461,7 +461,7 @@ footer small { font-size: 13px; line-height: 1.6; }
 }
 
 /* Hero demo: a looping, video-like walkthrough driven by the script at the end. */
-.layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; overflow: hidden; }
+.layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; overflow: hidden; will-change: transform, opacity; }
 .maps { background: #E8EEE4; color: #0F1419; }
 .maps svg.roads { position: absolute; inset: 0; width: 100%; height: 100%; }
 .maps .q { position: absolute; top: 10cqi; left: 6cqi; right: 6cqi; height: 11cqi; border-radius: 99px; background: #fff;
@@ -480,14 +480,14 @@ footer small { font-size: 13px; line-height: 1.6; }
 .sheet .ic svg { width: 6cqi; height: 6cqi; }
 .banner { position: absolute; top: 3.5cqi; left: 4cqi; right: 4cqi; z-index: 3; display: grid; grid-template-columns: 9cqi 1fr; gap: 3cqi; align-items: center;
   padding: 3.2cqi; border-radius: 5cqi; background: rgba(255,255,255,.94); color: #0F1419; box-shadow: 0 2cqi 6cqi rgba(0,0,0,.18);
-  transform: translateY(-140%); opacity: 0; }
+  transform: translateY(-140%); opacity: 0; will-change: transform, opacity; }
 .banner .ic { width: 9cqi; height: 9cqi; border-radius: 2.6cqi; background: #2F6FED; color: #fff; display: grid; place-items: center; }
 .banner .ic svg { width: 5cqi; height: 5cqi; }
 .banner b { display: block; font: 600 3.9cqi/1.2 var(--text); }
 .banner span { display: block; font: 400 3.7cqi/1.3 var(--text); color: #3A424C; }
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 4; pointer-events: none; }
 .shot { position: absolute; z-index: 5; width: 11%; aspect-ratio: 9 / 19.5; right: 9%; bottom: 13%; border-radius: 9px; overflow: hidden;
-  border: 2px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,.28); background: linear-gradient(#E8EEE4 0 50%, #fff 50%); opacity: 0; pointer-events: none; }
+  border: 2px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,.28); background: linear-gradient(#E8EEE4 0 50%, #fff 50%); opacity: 0; pointer-events: none; will-change: transform, opacity; }
 .shot::before { content: ""; position: absolute; left: 50%; top: 22%; width: 18%; aspect-ratio: 1; border-radius: 50% 50% 50% 0; background: #E5484D; transform: translateX(-50%) rotate(-45deg); }
 .side span.hit { background: rgba(15,20,25,.12); }
 .demo-toggle { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
@@ -912,7 +912,7 @@ cp -R build/DroidMirror.app /Applications/">Copy commands</button>
   const tile = document.querySelector(".tile.target");
   const btn = n => document.querySelector(`.side [data-btn="${n}"]`);
   const toggle = document.querySelector(".demo-toggle");
-  const ease = "cubic-bezier(.65,0,.35,1)", out = "cubic-bezier(.16,1,.3,1)";
+  const ease = "cubic-bezier(.45,0,.2,1)", out = "cubic-bezier(.22,1,.36,1)";
   let cur = { x: 0, y: 0 }, visible = true, paused = false, waiters = [];
 
   const gate = () => visible && !paused && !document.hidden;
@@ -934,7 +934,7 @@ cp -R build/DroidMirror.app /Applications/">Copy commands</button>
   };
   const tap = async el => {
     const s = screen.getBoundingClientRect(), d = desk.getBoundingClientRect();
-    pointer.animate([{ scale: 1 }, { scale: .84 }, { scale: 1 }], { duration: 260, easing: out, composite: "add" });
+    pointer.animate([{ scale: 1 }, { scale: .84 }, { scale: 1 }], { duration: 200, easing: out, composite: "add" });
     if (el && screen.contains(el)) {
       ripple.style.left = (cur.x + d.left - s.left) + "px"; ripple.style.top = (cur.y + d.top - s.top) + "px";
       ripple.animate([{ transform: "translate(-50%,-50%) scale(0)", opacity: .9 }, { transform: "translate(-50%,-50%) scale(2.2)", opacity: 0 }], { duration: 650, easing: out });
@@ -942,7 +942,7 @@ cp -R build/DroidMirror.app /Applications/">Copy commands</button>
     } else if (el) {
       el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 320);
     }
-    await wait(260);
+    await wait(170);
   };
   const origin = () => {
     const s = screen.getBoundingClientRect(), t = tile.getBoundingClientRect();
@@ -952,41 +952,42 @@ cp -R build/DroidMirror.app /Applications/">Copy commands</button>
   const loop = async () => {
     const home = at(screen, .5, .85);
     cur = { x: home.x + 70, y: home.y + 40 };
-    await anim(pointer, [{ transform: `translate(${cur.x}px, ${cur.y}px)`, opacity: 0 }, { transform: `translate(${cur.x}px, ${cur.y}px)`, opacity: 1 }], { duration: 300 });
+    await anim(pointer, [{ transform: `translate(${cur.x}px, ${cur.y}px)`, opacity: 0 }, { transform: `translate(${cur.x}px, ${cur.y}px)`, opacity: 1 }], { duration: 220 });
     for (;;) {
-      await wait(700);
+      await wait(350);
       // 1. Open Maps from the home screen.
-      await move(at(tile, .55, .55));
+      await move(at(tile, .55, .55), 560);
       await tap(tile);
       maps.style.transformOrigin = origin();
-      await anim(maps, [{ opacity: 0, transform: "scale(.18)", borderRadius: "40%" }, { opacity: 1, transform: "none", borderRadius: "0" }], { duration: 520, easing: out });
-      await wait(700);
+      await anim(maps, [{ opacity: 0, transform: "scale(.18)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: out });
       // 2. Drag the results list up, like scrolling with the trackpad.
       const sheet = list.parentElement;
-      await move(at(sheet, .55, .62), 700);
+      await move(at(sheet, .55, .62), 420);
       await tap(sheet);
-      const up = at(sheet, .55, .25);
-      await Promise.all([move(up, 900), anim(list, [{ transform: "none" }, { transform: "translateY(-38%)" }], { duration: 900, easing: ease })]);
-      await wait(500);
-      // 3. A notification arrives.
-      await anim(banner, [{ transform: "translateY(-140%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: out });
-      await wait(1900);
-      await anim(banner, [{ transform: "none", opacity: 1 }, { transform: "translateY(-140%)", opacity: 0 }], { duration: 420, easing: ease });
+      await Promise.all([move(at(sheet, .55, .25), 620), anim(list, [{ transform: "none" }, { transform: "translateY(-38%)" }], { duration: 620, easing: ease })]);
+      // 3. A notification arrives while the pointer heads for the toolbar.
+      await anim(banner, [{ transform: "translateY(-140%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 360, easing: out });
+      await wait(1100);
       // 4. Screenshot from the side toolbar: flash, then a thumbnail like macOS.
-      await move(at(btn("camera")), 900);
+      await Promise.all([
+        anim(banner, [{ transform: "none", opacity: 1 }, { transform: "translateY(-140%)", opacity: 0 }], { duration: 300, easing: ease }),
+        move(at(btn("camera")), 560),
+      ]);
       await tap(btn("camera"));
-      flash.animate([{ opacity: 0 }, { opacity: .85 }, { opacity: 0 }], { duration: 360, easing: "ease-out" });
-      await anim(shot, [{ opacity: 0, transform: "translateX(40%) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: out });
-      await wait(1600);
-      await anim(shot, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(60%)" }], { duration: 380, easing: ease });
+      flash.animate([{ opacity: 0 }, { opacity: .8 }, { opacity: 0 }], { duration: 280, easing: "ease-out" });
+      await anim(shot, [{ opacity: 0, transform: "translateX(40%) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 340, easing: out });
+      await wait(950);
       // 5. Home closes the app back into its icon.
-      await move(at(btn("home")), 700);
+      await Promise.all([
+        anim(shot, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(60%)" }], { duration: 280, easing: ease }),
+        move(at(btn("home")), 420),
+      ]);
       await tap(btn("home"));
       maps.style.transformOrigin = origin();
-      await anim(maps, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.18)" }], { duration: 420, easing: ease });
+      await anim(maps, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.18)" }], { duration: 320, easing: ease });
       list.animate([{ transform: "none" }], { duration: 1, fill: "forwards" });
-      await move(at(screen, .62, .78), 900);
-      await wait(1400);
+      await move(at(screen, .62, .78), 560);
+      await wait(700);
     }
   };
 
@@ -1002,7 +1003,7 @@ cp -R build/DroidMirror.app /Applications/">Copy commands</button>
       document.getAnimations().forEach(a => desk.contains(a.effect && a.effect.target) && (paused ? a.pause() : a.play()));
       release();
     });
-    setTimeout(() => loop(), 1300); // after the hero entrance settles
+    setTimeout(() => loop(), 900); // after the hero entrance settles
   }
 
   const nav = document.querySelector(".nav");
