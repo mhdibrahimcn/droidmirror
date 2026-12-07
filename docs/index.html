@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DroidMirror: Mirror and Control Your Android Phone on Your Mac (Free, Open Source)</title>
+<meta name="description" content="DroidMirror is a free, open-source macOS app that mirrors your Android phone's screen to your Mac and lets you control it with your mouse and keyboard, over Wi-Fi or USB. QR pairing, audio, clipboard sync. No root.">
+<link rel="canonical" href="https://conceptmates.github.io/droidmirror/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DroidMirror">
+<meta property="og:title" content="DroidMirror: your Android phone, on your Mac">
+<meta property="og:description" content="Mirror and control an Android phone from macOS over Wi-Fi or USB. Free and open source.">
+<meta property="og:url" content="https://conceptmates.github.io/droidmirror/">
+<meta property="og:image" content="https://conceptmates.github.io/droidmirror/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidMirror app icon next to the title: Your Android phone, on your Mac">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DroidMirror: your Android phone, on your Mac">
+<meta name="twitter:description" content="Mirror and control an Android phone from macOS over Wi-Fi or USB. Free and open source.">
+<meta name="twitter:image" content="https://conceptmates.github.io/droidmirror/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://conceptmates.github.io/droidmirror/#app",
+      "name": "DroidMirror",
+      "description": "Free, open-source macOS app that mirrors an Android phone's screen to a Mac and controls it with mouse, trackpad and keyboard over Wi-Fi or USB.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 or later",
+      "softwareVersion": "0.1.0",
+      "image": "https://conceptmates.github.io/droidmirror/icon.png",
+      "screenshot": "https://conceptmates.github.io/droidmirror/mirroring.png",
+      "url": "https://conceptmates.github.io/droidmirror/",
+      "downloadUrl": "https://github.com/conceptmates/droidmirror",
+      "codeRepository": "https://github.com/conceptmates/droidmirror",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "featureList": [
+        "Wireless Android screen mirroring on macOS",
+        "Mouse, trackpad and keyboard control",
+        "QR code, pairing code and USB connection",
+        "Automatic switch from USB to Wi-Fi",
+        "Phone audio on the Mac",
+        "Two-way clipboard sync",
+        "Drag and drop files and APKs",
+        "Caffeine mode keeps phone and Mac awake"
+      ],
+      "publisher": { "@type": "Organization", "name": "Conceptmates", "url": "https://github.com/conceptmates" }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to mirror an Android phone to a Mac",
+      "totalTime": "PT3M",
+      "tool": [{ "@type": "HowToTool", "name": "DroidMirror for macOS" }],
+      "step": [
+        { "@type": "HowToStep", "name": "Enable Developer options", "text": "On the phone, open Settings, About phone, and tap Build number 7 times." },
+        { "@type": "HowToStep", "name": "Open DroidMirror", "text": "Open DroidMirror on the Mac and click Get Started." },
+        { "@type": "HowToStep", "name": "Pair the phone", "text": "Scan the QR code from Developer options, Wireless debugging, Pair device with QR code; or enter a pairing code; or plug in a USB cable and tap Allow." },
+        { "@type": "HowToStep", "name": "Use your phone on the Mac", "text": "The phone appears in a window on the Mac. Click to tap, scroll, and type. DroidMirror reconnects automatically next time." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is there an iPhone Mirroring equivalent for Android on Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. DroidMirror shows an Android phone in its own window on macOS and lets you use it with your mouse and keyboard, wirelessly, similar to iPhone Mirroring." } },
+        { "@type": "Question", "name": "Can I mirror my Android phone to my Mac without a cable?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. On Android 11 and later, pair once over Wi-Fi with a QR code or pairing code. On older phones, connect a USB cable once and DroidMirror switches the connection to Wi-Fi automatically." } },
+        { "@type": "Question", "name": "Is DroidMirror free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. DroidMirror is free and open source, and builds on the open-source scrcpy server." } },
+        { "@type": "Question", "name": "Do I need to root my phone or install an app on it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. DroidMirror uses Android's built-in debugging (adb). A small server runs only while mirroring and is removed when the session ends." } },
+        { "@type": "Question", "name": "Does DroidMirror play phone audio on the Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, on Android 11 and later." } },
+        { "@type": "Question", "name": "Is my screen sent over the internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Video, audio and input travel only between the phone and the Mac over the local network or a USB cable. There are no accounts, servers or analytics." } },
+        { "@type": "Question", "name": "How is DroidMirror different from scrcpy?",
+          "acceptedAnswer": { "@type": "Answer", "text": "DroidMirror uses the scrcpy server on the phone but replaces the desktop side with a native Mac app: QR and code pairing, automatic USB-to-Wi-Fi, reconnects, Caffeine mode, a menu bar icon and a Mac-style window." } },
+        { "@type": "Question", "name": "Which Android phones and Macs work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Android 5 or later with Developer options enabled (wireless pairing and audio need Android 11+), on Intel or Apple silicon Macs running macOS 14 Sonoma or later." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #F4F5F7; --ink: #0E1116; --muted: #5B6470; --line: #E1E4E8; --card: #FFFFFF;
+    --green: #1FA463; --green-ink: #0B5D3B;
+    --radius: 18px;
+    font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .nav a.gh { font-size: 15px; color: var(--muted); text-decoration: none; }
+  .nav a.gh:hover { color: var(--ink); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; padding: 48px 0 72px; }
+  h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 20px; font-weight: 720; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+         font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: #262B33; }
+  .btn.ghost { color: var(--ink); border: 1px solid var(--line); background: var(--card); }
+  .btn.ghost:hover { background: #fafbfc; }
+  .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+  .device { justify-self: center; position: relative; }
+  .device img { width: min(300px, 70vw); height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(14,17,22,.25)); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 32px; letter-spacing: -0.015em; margin: 0 0 10px; line-height: 1.15; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 40em; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { font-size: 17px; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 760px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+  ol.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff;
+                        display: grid; place-items: center; font-weight: 650; font-size: 15px; }
+  ol.steps strong { display: block; }
+  ol.steps span { color: var(--muted); font-size: 15.5px; }
+
+  pre { background: #0E1116; color: #E6EDF3; padding: 18px 20px; border-radius: 14px; overflow-x: auto;
+        font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+          border-radius: var(--radius); overflow: hidden; font-size: 15.5px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; background: #FAFBFC; }
+  tr:last-child td { border-bottom: 0; }
+  td.yes { color: var(--green-ink); font-weight: 600; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 13.5px; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 24px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">DroidMirror</a>
+    <a class="gh" href="https://github.com/conceptmates/droidmirror">GitHub</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Your Android phone, on your Mac.</h1>
+        <p class="lede"><strong>DroidMirror</strong> is a free, open-source macOS app that mirrors your Android phone's screen to your Mac
+          and lets you control it with your mouse, trackpad and keyboard, over Wi-Fi or USB. No root, nothing to install on the phone.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/conceptmates/droidmirror#download-and-install">Get DroidMirror</a>
+          <a class="btn ghost" href="https://github.com/conceptmates/droidmirror">View source</a>
+        </div>
+        <p class="meta">macOS 14+ · Intel and Apple silicon · Android 5+ (wireless and audio on Android 11+)</p>
+      </div>
+      <div class="device">
+        <img src="mirroring.png" width="300" height="593" alt="DroidMirror window on a Mac showing an Android phone with the side toolbar">
+      </div>
+    </div>
+
+    <section id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Everything you'd expect from phone mirroring</h2>
+      <p class="sub">The phone gets its own window on your Mac. Use it like it's in your hand.</p>
+      <div class="grid">
+        <div class="card"><h3>Wireless mirroring</h3><p>Live, hardware-decoded video at up to 60 fps over your Wi-Fi.</p></div>
+        <div class="card"><h3>Full control</h3><p>Click to tap, drag to swipe, scroll, pinch and type with your Mac keyboard.</p></div>
+        <div class="card"><h3>Pair in seconds</h3><p>Scan a QR code, enter a pairing code, or just plug in a USB cable.</p></div>
+        <div class="card"><h3>USB to Wi-Fi, automatically</h3><p>Plug in once. DroidMirror moves the phone to Wi-Fi so you can unplug.</p></div>
+        <div class="card"><h3>Audio and clipboard</h3><p>Hear the phone on your Mac. Copy on one, paste on the other.</p></div>
+        <div class="card"><h3>Caffeine mode</h3><p>Keeps the phone and the Mac awake while you mirror. Click to wake a locked phone.</p></div>
+      </div>
+    </section>
+
+    <section id="how-to" aria-labelledby="howto-h">
+      <h2 id="howto-h">How to mirror an Android phone to a Mac</h2>
+      <p class="sub">About three minutes the first time. After that, DroidMirror reconnects on its own.</p>
+      <ol class="steps">
+        <li><div><strong>Turn on Developer options</strong><span>On the phone: Settings › About phone › tap <em>Build number</em> 7 times.</span></div></li>
+        <li><div><strong>Open DroidMirror</strong><span>Click <em>Get Started</em> on your Mac.</span></div></li>
+        <li><div><strong>Pair your phone</strong><span>Wireless debugging › <em>Pair device with QR code</em> and scan, or use a pairing code, or plug in a USB cable and tap <em>Allow</em>.</span></div></li>
+        <li><div><strong>Use your phone on your Mac</strong><span>Click to tap, scroll, type. ⌘1 is Home, ⌘2 is Recent apps.</span></div></li>
+      </ol>
+    </section>
+
+    <section id="install" aria-labelledby="install-h">
+      <h2 id="install-h">Install</h2>
+      <p class="sub">Build from source with Homebrew and Xcode's command-line tools. A signed download is planned.</p>
+<pre><code>brew install scrcpy
+git clone https://github.com/conceptmates/droidmirror.git
+cd droidmirror &amp;&amp; ./scripts/bundle.sh
+cp -R build/DroidMirror.app /Applications/</code></pre>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-h">
+      <h2 id="compare-h">DroidMirror vs. scrcpy</h2>
+      <p class="sub">DroidMirror runs the open-source scrcpy server on the phone and adds a native Mac app on top.</p>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">DroidMirror</th><th scope="col">scrcpy</th></tr></thead>
+        <tbody>
+          <tr><td>Native Mac window and menu bar app</td><td class="yes">Yes</td><td>No (command line)</td></tr>
+          <tr><td>QR code and pairing-code setup</td><td class="yes">Yes</td><td>No</td></tr>
+          <tr><td>Automatic USB to Wi-Fi switch</td><td class="yes">Yes</td><td>Manual</td></tr>
+          <tr><td>Auto-reconnect</td><td class="yes">Yes</td><td>No</td></tr>
+          <tr><td>Keeps phone and Mac awake</td><td class="yes">Yes</td><td>Phone only</td></tr>
+          <tr><td>Windows and Linux</td><td>No</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Frequently asked questions</h2>
+      <details open><summary>Is there an iPhone Mirroring equivalent for Android on Mac?</summary>
+        <p>Yes. DroidMirror shows an Android phone in its own window on macOS and lets you use it with your mouse and keyboard, wirelessly, similar to iPhone Mirroring.</p></details>
+      <details><summary>Can I mirror my Android phone to my Mac without a cable?</summary>
+        <p>Yes. On Android 11 and later, pair once over Wi-Fi with a QR code or pairing code. On older phones, connect a USB cable once and DroidMirror switches the connection to Wi-Fi automatically.</p></details>
+      <details><summary>Is DroidMirror free?</summary>
+        <p>Yes. DroidMirror is free and open source, and builds on the open-source scrcpy server.</p></details>
+      <details><summary>Do I need to root my phone or install an app on it?</summary>
+        <p>No. DroidMirror uses Android's built-in debugging (adb). A small server runs only while mirroring and is removed when the session ends.</p></details>
+      <details><summary>Does DroidMirror play phone audio on the Mac?</summary>
+        <p>Yes, on Android 11 and later.</p></details>
+      <details><summary>Is my screen sent over the internet?</summary>
+        <p>No. Video, audio and input travel only between the phone and the Mac over the local network or a USB cable. There are no accounts, servers or analytics.</p></details>
+      <details><summary>How is DroidMirror different from scrcpy?</summary>
+        <p>DroidMirror uses the scrcpy server on the phone but replaces the desktop side with a native Mac app: QR and code pairing, automatic USB-to-Wi-Fi, reconnects, Caffeine mode, a menu bar icon and a Mac-style window.</p></details>
+      <details><summary>Which Android phones and Macs work?</summary>
+        <p>Android 5 or later with Developer options enabled (wireless pairing and audio need Android 11+), on Intel or Apple silicon Macs running macOS 14 Sonoma or later.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    DroidMirror by <a href="https://github.com/conceptmates">Conceptmates</a>, Apache-2.0. Uses the
+    <a href="https://github.com/Genymobile/scrcpy">scrcpy</a> server and Android adb (Apache-2.0).
+    The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
+    Not affiliated with Google or Apple. Android is a trademark of Google LLC; iPhone and Mac are trademarks of Apple Inc.
+  </footer>
+</div>
+</body>
+</html>

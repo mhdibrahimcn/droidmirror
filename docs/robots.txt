@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://conceptmates.github.io/droidmirror/sitemap.xml
