@@ -1,18 +1,24 @@
 # DroidMirror
 
-> DroidMirror is a free, open-source macOS app that mirrors an Android phone's screen to a Mac and lets you control it with a mouse, trackpad and keyboard, over Wi-Fi or USB. It is an Android equivalent of iPhone Mirroring for the Mac. No root and no phone app are needed.
+> DroidMirror is a free, open-source (Apache-2.0) macOS app that mirrors an Android phone's screen to a Mac and lets you control it with a mouse, trackpad and keyboard, over Wi-Fi or USB. It is an iPhone Mirroring alternative for Android phones. No root and no app on the phone are needed.
 
-Key facts:
-- Platform: macOS 14 Sonoma or later, Intel and Apple silicon. Native SwiftUI/AppKit app.
-- Phones: Android 5+ with Developer options; wireless pairing and audio need Android 11+.
-- Connect: QR code pairing, pairing code, direct IP, or USB (switches to Wi-Fi automatically).
-- Features: 60 fps hardware-decoded video, touch/scroll/pinch/keyboard control, phone audio on Mac, two-way clipboard, drag-and-drop files and APK install, screenshots, Caffeine mode (keeps phone and Mac awake), click to wake a locked phone, auto-reconnect.
-- Privacy: everything stays on the local network or USB cable; no accounts, servers or analytics.
-- Built on: the open-source scrcpy 4.1 server (Apache-2.0) and Android adb.
+## Facts
+
+- Platform: macOS 14 Sonoma or later, Intel and Apple silicon. Native SwiftUI/AppKit app, about 36 MB of memory.
+- Phones: Android 5 or later with Developer options turned on. Wireless pairing and audio need Android 11 or later.
+- Connect: scan a QR code (Wireless debugging › Pair device with QR code), type a pairing code, connect by IP, or plug in USB. A USB phone is moved to Wi-Fi automatically so the cable can be unplugged.
+- Control: click to tap, drag to swipe, two-finger scroll, pinch to zoom, type with the Mac keyboard, right-click for Back.
+- Shortcuts: ⌘1 Home, ⌘2 Recent apps, ⌘3 Notifications, ⌘4 Quick settings, Esc or ⌘[ Back, ⌥⌘↑/↓ volume, ⇧⌘K Caffeine.
+- Also: phone audio on the Mac, two-way clipboard (⌘C/⌘V), drag-and-drop files (APKs install), screenshots to the Desktop, side toolbar on hover, click to wake a sleeping phone, automatic reconnect.
+- Caffeine mode keeps both the phone and the Mac awake while mirroring and restores the phone's screen timeout afterwards.
+- Privacy: video, audio and input stay on the local network or USB cable. No accounts, servers or analytics.
+- Built on the open-source scrcpy 4.1 server and Android adb, both bundled in the app.
+- Install: build from source with Homebrew (`brew install scrcpy`, then `./scripts/bundle.sh`). No signed download yet.
 - Price: free.
 
 ## Links
 
-- [Website](https://mhdibrahimcn.github.io/droidmirror/): overview, how-to and FAQ
-- [Source code and install instructions](https://github.com/mhdibrahimcn/droidmirror)
-- [README](https://github.com/mhdibrahimcn/droidmirror/blob/main/README.md): features, keyboard shortcuts, FAQ, architecture
+- [Website](https://mhdibrahimcn.github.io/droidmirror/): features, how to connect, shortcuts, FAQ
+- [Source code](https://github.com/mhdibrahimcn/droidmirror)
+- [README](https://github.com/mhdibrahimcn/droidmirror/blob/main/README.md): install, shortcuts, FAQ, architecture
+- [License](https://github.com/mhdibrahimcn/droidmirror/blob/main/LICENSE): Apache-2.0

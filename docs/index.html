@@ -2,91 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DroidMirror: Mirror and Control Your Android Phone on Your Mac (Free, Open Source)</title>
-<meta name="description" content="DroidMirror is a free, open-source macOS app that mirrors your Android phone's screen to your Mac and lets you control it with your mouse and keyboard, over Wi-Fi or USB. QR pairing, audio, clipboard sync. No root.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DroidMirror: Mirror and Control Your Android Phone on a Mac (Free)</title>
+<meta name="description" content="Mirror your Android phone to your Mac and control it with your mouse, trackpad and keyboard over Wi-Fi or USB. Free, open-source iPhone Mirroring alternative for Android. No root.">
 <link rel="canonical" href="https://mhdibrahimcn.github.io/droidmirror/">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0E1116">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="application-name" content="DroidMirror">
+<meta name="apple-mobile-web-app-title" content="DroidMirror">
+<meta name="theme-color" content="#F3F4F6">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="icon.webp" as="image" type="image/webp">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DroidMirror">
-<meta property="og:title" content="DroidMirror: your Android phone, on your Mac">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="DroidMirror: your Android phone, in a window on your Mac">
 <meta property="og:description" content="Mirror and control an Android phone from macOS over Wi-Fi or USB. Free and open source.">
 <meta property="og:url" content="https://mhdibrahimcn.github.io/droidmirror/">
 <meta property="og:image" content="https://mhdibrahimcn.github.io/droidmirror/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DroidMirror app icon next to the title: Your Android phone, on your Mac">
+<meta property="og:image:alt" content="DroidMirror icon beside the line: Your Android phone, on your Mac">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DroidMirror: your Android phone, on your Mac">
+<meta name="twitter:title" content="DroidMirror: your Android phone, in a window on your Mac">
 <meta name="twitter:description" content="Mirror and control an Android phone from macOS over Wi-Fi or USB. Free and open source.">
 <meta name="twitter:image" content="https://mhdibrahimcn.github.io/droidmirror/og.png">
+<meta name="twitter:image:alt" content="DroidMirror icon beside the line: Your Android phone, on your Mac">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://mhdibrahimcn.github.io/droidmirror/#website",
+      "url": "https://mhdibrahimcn.github.io/droidmirror/",
+      "name": "DroidMirror",
+      "description": "Free, open-source macOS app to mirror and control an Android phone over Wi-Fi or USB.",
+      "inLanguage": "en"
+    },
+    {
       "@type": "SoftwareApplication",
       "@id": "https://mhdibrahimcn.github.io/droidmirror/#app",
       "name": "DroidMirror",
-      "description": "Free, open-source macOS app that mirrors an Android phone's screen to a Mac and controls it with mouse, trackpad and keyboard over Wi-Fi or USB.",
+      "alternateName": "DroidMirror for Mac",
+      "description": "Free, open-source macOS app that mirrors an Android phone's screen to a Mac and controls it with mouse, trackpad and keyboard over Wi-Fi or USB. An iPhone Mirroring alternative for Android phones.",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 14 or later",
+      "applicationSubCategory": "Screen mirroring",
+      "operatingSystem": "macOS 14 Sonoma or later",
+      "processorRequirements": "Intel or Apple silicon",
       "softwareVersion": "0.1.0",
       "image": "https://mhdibrahimcn.github.io/droidmirror/icon.png",
-      "screenshot": "https://mhdibrahimcn.github.io/droidmirror/mirroring.png",
+      "screenshot": "https://mhdibrahimcn.github.io/droidmirror/og.png",
       "url": "https://mhdibrahimcn.github.io/droidmirror/",
-      "downloadUrl": "https://github.com/mhdibrahimcn/droidmirror",
+      "downloadUrl": "https://github.com/mhdibrahimcn/droidmirror#download-and-install",
+      "installUrl": "https://github.com/mhdibrahimcn/droidmirror#download-and-install",
       "codeRepository": "https://github.com/mhdibrahimcn/droidmirror",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": [
-        "Wireless Android screen mirroring on macOS",
-        "Mouse, trackpad and keyboard control",
-        "QR code, pairing code and USB connection",
+        "Wireless Android screen mirroring on macOS at up to 60 fps",
+        "Control with mouse, trackpad and keyboard",
+        "Connect by QR code, pairing code, IP address or USB",
         "Automatic switch from USB to Wi-Fi",
-        "Phone audio on the Mac",
+        "Phone audio on the Mac (Android 11+)",
         "Two-way clipboard sync",
-        "Drag and drop files and APKs",
-        "Caffeine mode keeps phone and Mac awake"
+        "Drag and drop files; APKs install",
+        "Screenshots to the Desktop",
+        "Caffeine mode keeps the phone and the Mac awake",
+        "Click to wake a sleeping phone",
+        "Automatic reconnect"
       ],
-      "publisher": { "@type": "Organization", "name": "Conceptmates", "url": "https://github.com/conceptmates" }
+      "author": { "@type": "Person", "name": "mhdibrahimcn", "url": "https://github.com/mhdibrahimcn" },
+      "isPartOf": { "@id": "https://mhdibrahimcn.github.io/droidmirror/#website" }
     },
     {
       "@type": "HowTo",
+      "@id": "https://mhdibrahimcn.github.io/droidmirror/#how-to",
       "name": "How to mirror an Android phone to a Mac",
       "totalTime": "PT3M",
       "tool": [{ "@type": "HowToTool", "name": "DroidMirror for macOS" }],
       "step": [
-        { "@type": "HowToStep", "name": "Enable Developer options", "text": "On the phone, open Settings, About phone, and tap Build number 7 times." },
-        { "@type": "HowToStep", "name": "Open DroidMirror", "text": "Open DroidMirror on the Mac and click Get Started." },
-        { "@type": "HowToStep", "name": "Pair the phone", "text": "Scan the QR code from Developer options, Wireless debugging, Pair device with QR code; or enter a pairing code; or plug in a USB cable and tap Allow." },
-        { "@type": "HowToStep", "name": "Use your phone on the Mac", "text": "The phone appears in a window on the Mac. Click to tap, scroll, and type. DroidMirror reconnects automatically next time." }
+        { "@type": "HowToStep", "position": 1, "name": "Turn on Developer options", "text": "On the phone, open Settings, About phone, and tap Build number 7 times.", "url": "https://mhdibrahimcn.github.io/droidmirror/#connect" },
+        { "@type": "HowToStep", "position": 2, "name": "Open DroidMirror", "text": "Open DroidMirror on the Mac and click Get Started.", "url": "https://mhdibrahimcn.github.io/droidmirror/#connect" },
+        { "@type": "HowToStep", "position": 3, "name": "Pair the phone", "text": "Scan the QR code from Developer options, Wireless debugging, Pair device with QR code. Or type the pairing code the phone shows. Or plug in a USB cable and tap Allow; DroidMirror moves the phone to Wi-Fi.", "url": "https://mhdibrahimcn.github.io/droidmirror/#connect" },
+        { "@type": "HowToStep", "position": 4, "name": "Use the phone on the Mac", "text": "The phone opens in a window on the Mac. Click to tap, scroll and type. DroidMirror reconnects by itself next time.", "url": "https://mhdibrahimcn.github.io/droidmirror/#shortcuts" }
       ]
     },
     {
       "@type": "FAQPage",
+      "@id": "https://mhdibrahimcn.github.io/droidmirror/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "Is there an iPhone Mirroring equivalent for Android on Mac?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. DroidMirror shows an Android phone in its own window on macOS and lets you use it with your mouse and keyboard, wirelessly, similar to iPhone Mirroring." } },
-        { "@type": "Question", "name": "Can I mirror my Android phone to my Mac without a cable?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. On Android 11 and later, pair once over Wi-Fi with a QR code or pairing code. On older phones, connect a USB cable once and DroidMirror switches the connection to Wi-Fi automatically." } },
+        { "@type": "Question", "name": "Is there an iPhone Mirroring for Android phones on a Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. DroidMirror opens an Android phone in its own window on macOS and lets you use it with your mouse, trackpad and keyboard, over Wi-Fi, much like iPhone Mirroring does for iPhone." } },
+        { "@type": "Question", "name": "How do I mirror my Android phone to my Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Turn on Developer options on the phone, open DroidMirror on the Mac, then scan its QR code from Wireless debugging, type a pairing code, or plug in a USB cable and tap Allow. The phone appears in a window on the Mac." } },
+        { "@type": "Question", "name": "Can I mirror an Android phone to a Mac without a cable?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. On Android 11 and later, pair once over Wi-Fi with a QR code or a pairing code. On older phones, connect a USB cable once and DroidMirror switches the connection to Wi-Fi so you can unplug it." } },
         { "@type": "Question", "name": "Is DroidMirror free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. DroidMirror is free and open source, and builds on the open-source scrcpy server." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. DroidMirror is free and open source under the Apache License 2.0. It uses the open-source scrcpy server on the phone." } },
         { "@type": "Question", "name": "Do I need to root my phone or install an app on it?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. DroidMirror uses Android's built-in debugging (adb). A small server runs only while mirroring and is removed when the session ends." } },
-        { "@type": "Question", "name": "Does DroidMirror play phone audio on the Mac?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, on Android 11 and later." } },
-        { "@type": "Question", "name": "Is my screen sent over the internet?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Video, audio and input travel only between the phone and the Mac over the local network or a USB cable. There are no accounts, servers or analytics." } },
-        { "@type": "Question", "name": "How is DroidMirror different from scrcpy?",
-          "acceptedAnswer": { "@type": "Answer", "text": "DroidMirror uses the scrcpy server on the phone but replaces the desktop side with a native Mac app: QR and code pairing, automatic USB-to-Wi-Fi, reconnects, Caffeine mode, a menu bar icon and a Mac-style window." } },
-        { "@type": "Question", "name": "Which Android phones and Macs work?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Android 5 or later with Developer options enabled (wireless pairing and audio need Android 11+), on Intel or Apple silicon Macs running macOS 14 Sonoma or later." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. DroidMirror uses Android's built-in debugging (adb). A small server runs on the phone only while you mirror and is removed when the session ends." } },
+        { "@type": "Question", "name": "Does DroidMirror play the phone's audio on the Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, on Android 11 and later. Audio can be turned off in Settings." } },
+        { "@type": "Question", "name": "Is my phone screen sent over the internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Video, audio and input travel only between the phone and the Mac, over your local network or a USB cable. DroidMirror has no accounts, servers or analytics." } },
+        { "@type": "Question", "name": "Is DroidMirror a GUI for scrcpy on Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It runs the scrcpy server on the phone but replaces the desktop side with its own native Mac app: QR and pairing-code setup, automatic USB to Wi-Fi, auto-reconnect, Caffeine mode, a menu bar icon and a Mac-style window." } },
+        { "@type": "Question", "name": "Which Android phones and Macs does DroidMirror support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Android 5 or later with Developer options turned on; wireless pairing and audio need Android 11 or later. Macs with Intel or Apple silicon running macOS 14 Sonoma or later." } }
       ]
     }
   ]
@@ -94,185 +122,775 @@
 </script>
 
 <style>
-  :root {
-    --bg: #F4F5F7; --ink: #0E1116; --muted: #5B6470; --line: #E1E4E8; --card: #FFFFFF;
-    --green: #1FA463; --green-ink: #0B5D3B;
-    --radius: 18px;
-    font-synthesis: none;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
-  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; }
-  .brand img { width: 32px; height: 32px; }
-  .nav a.gh { font-size: 15px; color: var(--muted); text-decoration: none; }
-  .nav a.gh:hover { color: var(--ink); }
+:root {
+  --paper: #F3F4F6;
+  --paper-2: #E9EBEE;
+  --surface: #FFFFFF;
+  --ink: #0F1419;
+  --ink-2: #47505C;
+  --ink-3: #5F6874;
+  --line: #DADEE3;
+  --green: #0A7A45;
+  --green-ink: #075C34;
+  --green-soft: #E3F4EA;
+  --mint: #3DDC84;
+  --deep: #0D1A15;
+  --on-deep: #E8EFEB;
+  --on-deep-2: #A9BAB1;
+  --r-m: 16px;
+  --r-l: 24px;
+  --wrap: 1180px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --display: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --shadow-1: 0 1px 2px rgba(15, 20, 25, .06), 0 4px 12px rgba(15, 20, 25, .05);
+  --shadow-window: 0 2px 6px rgba(15, 20, 25, .18), 0 24px 48px -12px rgba(15, 20, 25, .35);
+}
 
-  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; padding: 48px 0 72px; }
-  h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 20px; font-weight: 720; }
-  .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
-  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
-         font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .15s ease, background .15s ease; }
-  .btn:active { transform: scale(.97); }
-  .btn.primary { background: var(--ink); color: #fff; }
-  .btn.primary:hover { background: #262B33; }
-  .btn.ghost { color: var(--ink); border: 1px solid var(--line); background: var(--card); }
-  .btn.ghost:hover { background: #fafbfc; }
-  .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; interpolate-size: allow-keywords; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: #BFEBD2; color: var(--ink); }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); color: var(--ink); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; }
+h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.028em; font-weight: 700; }
+h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 650; }
+p { margin: 0; text-wrap: pretty; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px; text-decoration: none; }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .device { justify-self: center; position: relative; }
-  .device img { width: min(300px, 70vw); height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(14,17,22,.25)); }
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(243, 244, 246, .94); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.nav.scrolled { border-bottom-color: var(--line); }
+@supports (backdrop-filter: blur(1px)) { .nav { background: rgba(243, 244, 246, .82); backdrop-filter: saturate(1.4) blur(14px); } }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 650 18px/1 var(--display); letter-spacing: -0.015em; text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
+.nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.nav ul a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; color: var(--ink-2); text-decoration: none; border-radius: 999px; transition: color .2s, background .2s; }
+.nav ul a:not(.btn):hover { color: var(--ink); background: var(--paper-2); }
 
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 32px; letter-spacing: -0.015em; margin: 0 0 10px; line-height: 1.15; }
-  .sub { color: var(--muted); margin: 0 0 32px; max-width: 40em; }
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+  font: 600 16px/1 var(--text); text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  transition: transform .25s var(--ease-out), background-color .2s, box-shadow .25s var(--ease-out), border-color .2s; }
+.btn svg { width: 18px; height: 18px; transition: transform .25s var(--ease-out); }
+.btn:hover { transform: translateY(-1px); }
+.btn:hover svg[data-nudge] { transform: translateX(3px); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
+.btn-primary { background: var(--ink); color: #fff; box-shadow: 0 1px 2px rgba(15, 20, 25, .2); }
+.btn-primary:hover { background: #222A33; box-shadow: 0 6px 16px -6px rgba(15, 20, 25, .45); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: #C3C9D0; box-shadow: var(--shadow-1); }
+.nav .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .card h3 { font-size: 17px; margin: 0 0 6px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+/* Hero */
+.hero { min-height: calc(100svh - 64px); display: flex; align-items: center; padding: 32px 0 56px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero h1 { max-width: 11ch; }
+.lede { margin-top: 22px; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 32em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-2); }
+.facts li { display: flex; align-items: center; gap: 7px; }
+.facts svg { width: 16px; height: 16px; color: var(--green); }
 
-  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 760px; }
-  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
-  ol.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff;
-                        display: grid; place-items: center; font-weight: 650; font-size: 15px; }
-  ol.steps strong { display: block; }
-  ol.steps span { color: var(--muted); font-size: 15.5px; }
+/* Desktop scene */
+.desk { position: relative; aspect-ratio: 1; border-radius: var(--r-l); overflow: hidden; box-shadow: var(--shadow-1), 0 30px 60px -30px rgba(10, 60, 40, .35);
+  background:
+    radial-gradient(120% 90% at 0% 100%, #0E6B4F 0%, transparent 55%),
+    radial-gradient(90% 80% at 100% 0%, #A8E6C6 0%, transparent 60%),
+    linear-gradient(160deg, #CFEFDF 0%, #57C79A 42%, #13806A 72%, #1C4F8F 100%); }
+.desk::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(140% 100% at 20% 120%, transparent 0 46px, rgba(255, 255, 255, .07) 46px 48px); }
+.menubar { position: absolute; inset: 0 0 auto; height: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+  background: rgba(255, 255, 255, .45); font: 500 12.5px/1 var(--text); color: #10251C; z-index: 3; }
+.menubar .left, .menubar .right { display: flex; align-items: center; gap: 15px; }
+.menubar b { font-weight: 700; }
+.menubar img, .menubar svg { width: 15px; height: 15px; }
+.app { position: absolute; left: 50%; top: calc(28px + 4%); transform: translateX(-50%); width: 36%; z-index: 2; }
+.titlebar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; margin-bottom: 8px; border-radius: 999px;
+  background: rgba(246, 247, 248, .9); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); font: 600 11.5px/1 var(--text); color: #3D4650; }
+@supports (backdrop-filter: blur(1px)) { .titlebar { background: rgba(246, 247, 248, .72); backdrop-filter: blur(16px) saturate(1.4); } }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot.r { background: #FF5F57; } .dot.y { background: #FEBC2E; }
+.titlebar .name { flex: 1; text-align: center; }
+.titlebar svg { width: 14px; height: 14px; color: #3D4650; }
+.phone { position: relative; aspect-ratio: 9 / 19.5; border-radius: 13% / 6%; background: #05070A; padding: 3.2%; box-shadow: var(--shadow-window); }
+.screen { position: relative; height: 100%; border-radius: 10.5% / 4.9%; overflow: hidden; color: #fff; container-type: inline-size;
+  background:
+    radial-gradient(80% 50% at 85% 10%, rgba(255, 255, 255, .35), transparent 70%),
+    linear-gradient(170deg, #6FCB9F 0%, #3DB886 34%, #149777 62%, #1B5C9A 100%); }
+.status { display: flex; justify-content: space-between; align-items: center; padding: 6cqi 8cqi 0; font: 600 5cqi/1 var(--text); }
+.status span:last-child { display: flex; gap: 2.4cqi; align-items: center; }
+.status i { display: block; width: 4cqi; height: 4cqi; border-radius: 1cqi; background: #fff; opacity: .9; }
+.clock { padding: 10cqi 8cqi 0; }
+.clock strong { display: block; font: 600 21cqi/0.95 var(--display); letter-spacing: -0.04em; }
+.clock span { display: block; margin-top: 2.5cqi; font: 500 5cqi/1.2 var(--text); opacity: .92; }
+.grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7cqi 5.5cqi; padding: 17cqi 8cqi 0; }
+.tile { aspect-ratio: 1; border-radius: 28%; display: grid; place-items: center; box-shadow: 0 1.5cqi 3cqi rgba(0, 40, 30, .18); }
+.tile svg { width: 52%; height: 52%; color: #fff; }
+.t1 { background: #2E6BE6; } .t2 { background: #F4F5F7; } .t2 svg { color: #1F2933; }
+.t3 { background: #0E9F6E; } .t4 { background: #E5484D; } .t5 { background: #F59E0B; }
+.t6 { background: #FFFFFF; } .t6 svg { color: #E5484D; } .t7 { background: #475467; } .t8 { background: #0B7285; }
+.dock { position: absolute; left: 6cqi; right: 6cqi; bottom: 15cqi; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5.5cqi; padding: 3.5cqi; border-radius: 9cqi; background: rgba(255, 255, 255, .22); }
+.search { position: absolute; left: 8cqi; right: 8cqi; bottom: 4.5cqi; height: 8.5cqi; border-radius: 99px; background: rgba(255, 255, 255, .85); display: flex; align-items: center; padding: 0 4cqi; }
+.search i { width: 4.5cqi; height: 4.5cqi; border-radius: 50%; border: .9cqi solid #4A5563; }
+.ripple { position: absolute; width: 16cqi; height: 16cqi; border-radius: 50%; background: rgba(255, 255, 255, .6); transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; }
+.side { position: absolute; top: calc(28px + 4% + 38px + 7%); left: calc(50% + 18% + 14px); width: 40px; padding: 7px 0; border-radius: 999px; z-index: 2;
+  background: rgba(246, 247, 248, .9); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 10px 24px -8px rgba(0, 0, 0, .3);
+  display: flex; flex-direction: column; align-items: center; gap: 2px; }
+@supports (backdrop-filter: blur(1px)) { .side { background: rgba(246, 247, 248, .74); backdrop-filter: blur(16px) saturate(1.4); } }
+.side span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: #2A323C; }
+.side span.on { background: #CDEFDC; color: #0A7A45; }
+.side svg { width: 15px; height: 15px; }
+.side hr { width: 16px; border: 0; border-top: 1px solid rgba(0, 0, 0, .12); margin: 3px 0; }
+.pointer { position: absolute; width: 22px; height: 22px; z-index: 4; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); pointer-events: none; }
 
-  pre { background: #0E1116; color: #E6EDF3; padding: 18px 20px; border-radius: 14px; overflow-x: auto;
-        font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+/* Hero entrance: once on load */
+.js [data-enter] > * { opacity: 0; transform: translateY(14px); }
+.js.ready [data-enter] > * { opacity: 1; transform: none; transition: opacity .8s var(--ease-out), transform .9s var(--ease-out); }
+.js.ready [data-enter] > *:nth-child(2) { transition-delay: .06s; }
+.js.ready [data-enter] > *:nth-child(3) { transition-delay: .12s; }
+.js.ready [data-enter] > *:nth-child(4) { transition-delay: .18s; }
+.js .app .phone { opacity: 0; transform: translateY(28px) scale(.965); filter: blur(6px); }
+.js.ready .app .phone { opacity: 1; transform: none; filter: none; transition: opacity .9s var(--ease-out) .15s, transform 1.1s var(--ease-out) .15s, filter .9s var(--ease-out) .15s; }
+.js .titlebar { opacity: 0; transform: translateY(6px); }
+.js.ready .titlebar { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) .75s, transform .6s var(--ease-out) .75s; }
+.js .side { opacity: 0; transform: translateX(-10px); }
+.js.ready .side { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) .9s, transform .7s var(--ease-out) .9s; }
+.js .pointer { opacity: 0; }
+.js.ready .pointer { animation: pointer-in 1.6s var(--ease-out) 1.2s forwards; }
+.js.ready .tile.target { animation: tile-press .5s var(--ease-out) 2.25s; }
+.js.ready .ripple { animation: ripple .7s var(--ease-out) 2.25s; }
+@keyframes pointer-in {
+  0% { opacity: 0; transform: translate(60px, 50px); }
+  20% { opacity: 1; }
+  60% { transform: translate(0, 0); }
+  68% { transform: translate(0, 0) scale(.86); }
+  76%, 100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes tile-press { 0%, 100% { transform: none; } 35% { transform: scale(.9); } }
+@keyframes ripple { 0% { transform: translate(-50%, -50%) scale(0); opacity: .9; } 100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } }
 
-  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
-          border-radius: var(--radius); overflow: hidden; font-size: 15.5px; }
-  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-  th { font-weight: 600; background: #FAFBFC; }
-  tr:last-child td { border-bottom: 0; }
-  td.yes { color: var(--green-ink); font-weight: 600; }
+/* Sections */
+section.band { padding: clamp(80px, 11vw, 140px) 0; }
+.head { max-width: 760px; }
+.head p { margin-top: 18px; font-size: 18.5px; color: var(--ink-2); max-width: 40em; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.split > .head { position: sticky; top: 110px; }
 
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--muted); font-weight: 400; }
-  details[open] summary::after { content: "−"; }
-  details p { margin: 10px 0 0; color: var(--muted); }
+/* Features list */
+.flist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.flist li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.flist .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--green); transition: transform .3s var(--ease-out), background .2s, border-color .2s; }
+.flist li:hover .ic { transform: translateY(-2px); background: var(--green-soft); border-color: #B9E3CA; }
+.flist .ic svg { width: 20px; height: 20px; }
+.flist h3 { font-size: 18px; }
+.flist p { margin-top: 4px; color: var(--ink-2); font-size: 16px; }
 
-  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 13.5px; }
+/* Connect */
+.connect { background: var(--surface); border-block: 1px solid var(--line); }
+.methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
+.methods { gap: 32px; }
+.illus { aspect-ratio: 16 / 9; border-radius: var(--r-l); background: var(--paper); border: 1px solid var(--line); margin-bottom: 22px; overflow: hidden; transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.method:hover .illus { transform: translateY(-2px); box-shadow: var(--shadow-1); }
+.illus svg { width: 100%; height: 100%; }
+.method h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.method h3 small { font: 500 13px/1 var(--text); color: var(--green-ink); background: var(--green-soft); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.method p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+.steps { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: s; }
+.steps li { counter-increment: s; font-size: 15.5px; color: var(--ink-2); padding-top: 16px; border-top: 2px solid var(--ink); }
+.steps li::before { content: "Step " counter(s); display: block; font: 600 13px/1 var(--text); color: var(--ink); margin-bottom: 8px; }
+.steps strong { color: var(--ink); font-weight: 600; }
 
-  @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 24px; }
-    .grid { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* The page's moment: the connect illustrations play once when scrolled into view */
+.qr-scan { opacity: 0; }
+.play .qr-scan { animation: scan 1.4s var(--ease-out) .3s 2; }
+@keyframes scan { 0% { transform: translateY(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateY(58px); opacity: 0; } }
+.qr-ok { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.6); }
+.play .qr-ok { opacity: 1; transform: none; transition: opacity .4s var(--ease-out) 3.1s, transform .5s var(--ease-out) 3.1s; }
+.digit { opacity: 0; }
+.play .digit { opacity: 1; transition: opacity .12s linear; }
+.play .digit:nth-of-type(1) { transition-delay: .5s; } .play .digit:nth-of-type(2) { transition-delay: .72s; }
+.play .digit:nth-of-type(3) { transition-delay: .94s; } .play .digit:nth-of-type(4) { transition-delay: 1.16s; }
+.play .digit:nth-of-type(5) { transition-delay: 1.38s; } .play .digit:nth-of-type(6) { transition-delay: 1.6s; }
+.code-ok { opacity: 0; }
+.play .code-ok { opacity: 1; transition: opacity .4s var(--ease-out) 2.2s; }
+.cable { stroke-dasharray: 240; stroke-dashoffset: 0; }
+.play .cable { animation: unplug 1s var(--ease-out) 1.4s forwards; }
+@keyframes unplug { to { stroke-dashoffset: 240; opacity: 0; } }
+.wave { opacity: 0; }
+.play .wave { opacity: 1; transition: opacity .5s var(--ease-out); }
+.play .w1 { transition-delay: 2s; } .play .w2 { transition-delay: 2.2s; } .play .w3 { transition-delay: 2.4s; }
+.pulse { opacity: 0; offset-rotate: 0deg; }
+.play .pulse { animation: travel 1.5s var(--ease-out) 2.7s 2; }
+.play .pulse.p2 { animation-delay: 3.1s; }
+@keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 15%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.lbl-wifi { opacity: 0; }
+.play .lbl-usb { opacity: 0; transition: opacity .3s 1.7s; }
+.play .lbl-wifi { opacity: 1; transition: opacity .4s 2.4s; }
+
+/* Shortcuts */
+.keys { width: 100%; border-collapse: collapse; }
+.keys th, .keys td { padding: 13px 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 16px; vertical-align: middle; }
+.keys tr:first-child th, .keys tr:first-child td { border-top: 1px solid var(--line); }
+.keys th { font-weight: 400; color: var(--ink-2); width: 46%; transition: color .2s; }
+.keys tr.hit th { color: var(--green-ink); }
+kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 8px; margin-right: 4px;
+  font: 500 14px/1 var(--text); color: var(--ink); background: var(--surface); border: 1px solid #CDD2D8; border-bottom-width: 3px; border-radius: 8px;
+  transition: transform .12s, border-bottom-width .12s, background .2s, border-color .2s; }
+.keys tr:hover kbd, .keys tr.hit kbd { transform: translateY(2px); border-bottom-width: 1px; }
+.keys tr.hit kbd { background: var(--green-soft); border-color: #9FD9B8; }
+.try { margin-top: 18px; font-size: 15px; color: var(--ink-3); }
+
+/* Privacy */
+.privacy { background: var(--deep); color: var(--on-deep); }
+.privacy h2, .privacy h3 { color: #fff; }
+.privacy .head p { color: var(--on-deep-2); }
+.pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.pgrid svg { width: 26px; height: 26px; color: var(--mint); margin-bottom: 16px; }
+.pgrid h3 { font-size: 20px; }
+.pgrid p { margin-top: 8px; color: var(--on-deep-2); font-size: 16px; }
+
+/* Compare */
+.ctable { width: 100%; margin-top: 48px; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+.ctable th, .ctable td { padding: 16px 22px; text-align: left; border-bottom: 1px solid var(--line); font-size: 16px; }
+.ctable thead th { font: 650 15px/1.2 var(--display); background: #FAFBFC; }
+.ctable tbody tr:last-child > * { border-bottom: 0; }
+.ctable tbody th { font-weight: 400; }
+.ctable td { width: 24%; color: var(--ink-2); }
+.ctable td.y { color: var(--green-ink); font-weight: 600; }
+.ctable td svg { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+
+/* Install */
+.code { position: relative; background: #0F1419; color: #DDE6EE; border-radius: var(--r-l); padding: 26px; box-shadow: var(--shadow-1); }
+.code pre { margin: 0; overflow-x: auto; font: 14.5px/1.75 var(--mono); padding-top: 34px; }
+.code .c { color: #93A0AD; }
+.code .p { color: #6FE3A5; user-select: none; }
+.copy { position: absolute; top: 14px; right: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .06); color: #DDE6EE; font: 500 14px/1 var(--text); cursor: pointer; transition: background .2s, transform .2s var(--ease-out); }
+.copy:hover { background: rgba(255, 255, 255, .13); }
+.copy:active { transform: scale(.96); }
+.reqs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+.reqs li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 16px; color: var(--ink-2); }
+.reqs svg { width: 20px; height: 20px; color: var(--green); margin-top: 3px; }
+.reqs strong { color: var(--ink); font-weight: 600; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; min-height: 44px; font: 600 17.5px/1.4 var(--text); color: var(--ink); }
+summary::-webkit-details-marker { display: none; }
+summary .pm { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; background: var(--surface); transition: transform .35s var(--ease-out), background .2s; }
+summary .pm svg { width: 14px; height: 14px; }
+summary:hover .pm { background: var(--paper-2); }
+details[open] summary .pm { transform: rotate(45deg); }
+details p { padding: 0 48px 22px 0; color: var(--ink-2); font-size: 16.5px; }
+details::details-content { block-size: 0; overflow: hidden; transition: block-size .4s var(--ease-out), content-visibility .4s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+.head a { color: var(--green-ink); }
+
+/* Close + footer */
+.close { padding: clamp(80px, 11vw, 140px) 0; text-align: center; border-top: 1px solid var(--line); }
+.close img { width: 96px; height: 96px; margin: 0 auto 28px; }
+.close h2 { max-width: 16ch; margin: 0 auto; }
+.close p { margin: 18px auto 0; color: var(--ink-2); font-size: 18.5px; max-width: 34em; }
+.close .actions { justify-content: center; }
+footer { border-top: 1px solid var(--line); padding: 32px 0 44px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: grid; gap: 16px; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--ink-2); text-decoration: none; }
+footer nav a:hover { color: var(--ink); text-decoration: underline; }
+footer small { font-size: 13px; line-height: 1.6; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero { min-height: auto; padding-top: 28px; }
+  .hero .wrap, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { max-width: 14ch; }
+  .split > .head { position: static; }
+  .methods { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .nav ul li:not(:last-child) { display: none; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16.5px; }
+  .lede { font-size: 17.5px; }
+  .actions .btn { flex: 1 1 100%; }
+  .desk { aspect-ratio: .8; }
+  .app { width: 46%; left: 45%; }
+  .side { left: calc(45% + 23% + 8px); width: 36px; }
+  .side span { width: 25px; height: 25px; }
+  .menubar .hide-s { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .ctable th, .ctable td { padding: 13px 12px; font-size: 15px; }
+  .ctable td svg { display: none; }
+  details p { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-enter] > *, .js .app .phone, .js .titlebar, .js .side, .js .pointer { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .qr-ok, .digit, .code-ok, .wave, .lbl-wifi { opacity: 1 !important; transform: none !important; }
+  .cable, .lbl-usb { opacity: 0 !important; }
+}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<div class="wrap">
-  <header class="nav">
-    <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">DroidMirror</a>
-    <a class="gh" href="https://github.com/mhdibrahimcn/droidmirror">GitHub</a>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <main>
-    <div class="hero">
-      <div>
-        <h1>Your Android phone, on your Mac.</h1>
-        <p class="lede"><strong>DroidMirror</strong> is a free, open-source macOS app that mirrors your Android phone's screen to your Mac
-          and lets you control it with your mouse, trackpad and keyboard, over Wi-Fi or USB. No root, nothing to install on the phone.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://github.com/mhdibrahimcn/droidmirror#download-and-install">Get DroidMirror</a>
-          <a class="btn ghost" href="https://github.com/mhdibrahimcn/droidmirror">View source</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></g></symbol>
+    <symbol id="i-volup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-voldown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></g></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-recents" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></g></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5"/><path d="M12 3.5v2.5"/><path d="M5 21h12"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M8 5h8"/></g></symbol>
+    <symbol id="i-mirror" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="15.5" y="8" width="6" height="12" rx="1.5"/></g></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M6 3l13 7-6 2-2.5 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9.5 9.5 0 0 1 12.4 0"/><path d="M9 16a5 5 0 0 1 6 0"/><path d="M12 19.5h.01"/></g></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M9 11h6M9 15h4" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M12 10v7"/><path d="M9 14l3 3 3-3"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></g></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="a-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="a-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+    <symbol id="a-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+    <symbol id="a-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="a-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g></symbol>
+    <symbol id="a-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></g></symbol>
+    <symbol id="a-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></g></symbol>
+    <symbol id="a-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 3.5h2.8l1.6 4.4-2 1.4a11 11 0 0 0 5.7 5.7l1.4-2 4.4 1.6v2.8a2.1 2.1 0 0 1-2.3 2.1A16.5 16.5 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.webp" alt="" width="30" height="30">DroidMirror</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#connect">Connect</a></li>
+        <li><a href="#shortcuts">Shortcuts</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-ghost" href="https://github.com/mhdibrahimcn/droidmirror"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div data-enter>
+        <h1 id="hero-h">Your Android phone, in a window on your Mac.</h1>
+        <p class="lede">DroidMirror mirrors your Android phone's screen to your Mac and lets you use it with your trackpad and keyboard, over Wi&#8209;Fi or USB. Pair once with a QR code; after that it connects on its own.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Install DroidMirror<svg aria-hidden="true" data-nudge><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/mhdibrahimcn/droidmirror"><svg aria-hidden="true"><use href="#i-github"/></svg>View the source</a>
         </div>
-        <p class="meta">macOS 14+ · Intel and Apple silicon · Android 5+ (wireless and audio on Android 11+)</p>
+        <ul class="facts" aria-label="At a glance">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free, Apache-2.0</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>macOS 14 or later</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Android 5 or later, no root</li>
+        </ul>
       </div>
-      <div class="device">
-        <img src="mirroring.png" width="300" height="593" alt="DroidMirror window on a Mac showing an Android phone with the side toolbar">
+
+      <div class="desk" role="img" aria-label="A Mac desktop with the DroidMirror window open: an Android home screen inside a phone-shaped window, a title bar with Home and Recent Apps buttons, and a side toolbar with Caffeine, power, volume, rotate, screenshot, back, home, recent apps and notifications.">
+        <div class="menubar" aria-hidden="true">
+          <div class="left"><img src="favicon-32.png" alt="" width="15" height="15"><b>DroidMirror</b><span class="hide-s">File</span><span class="hide-s">Phone</span><span class="hide-s">View</span><span class="hide-s">Window</span></div>
+          <div class="right"><svg><use href="#i-wifi"/></svg><span>Mon 7 Dec&nbsp; 12:30</span></div>
+        </div>
+        <div class="app" aria-hidden="true">
+          <div class="titlebar"><i class="dot r"></i><i class="dot y"></i><span class="name">Pixel 8</span><svg><use href="#i-grid"/></svg><svg><use href="#i-stack"/></svg></div>
+          <div class="phone">
+            <div class="screen">
+              <div class="status"><span>12:30</span><span><i></i><i></i><i></i></span></div>
+              <div class="clock"><strong>12:30</strong><span>Monday, 7 December</span></div>
+              <div class="grid-apps">
+                <span class="tile t1"><svg><use href="#a-chat"/></svg></span>
+                <span class="tile t2"><svg><use href="#i-camera"/></svg></span>
+                <span class="tile t3 target"><svg><use href="#a-pin"/></svg></span>
+                <span class="tile t4"><svg><use href="#a-play"/></svg></span>
+                <span class="tile t5"><svg><use href="#a-mail"/></svg></span>
+                <span class="tile t6"><svg><use href="#a-cal"/></svg></span>
+                <span class="tile t7"><svg><use href="#a-gear"/></svg></span>
+                <span class="tile t8"><svg><use href="#a-note"/></svg></span>
+              </div>
+              <span class="ripple"></span>
+              <div class="dock">
+                <span class="tile t3"><svg><use href="#a-phone"/></svg></span>
+                <span class="tile t1"><svg><use href="#a-chat"/></svg></span>
+                <span class="tile t6"><svg><use href="#a-globe"/></svg></span>
+                <span class="tile t7"><svg><use href="#i-camera"/></svg></span>
+              </div>
+              <div class="search"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="side" aria-hidden="true">
+          <span class="on"><svg><use href="#i-cup"/></svg></span>
+          <span><svg><use href="#i-power"/></svg></span>
+          <span><svg><use href="#i-volup"/></svg></span>
+          <span><svg><use href="#i-voldown"/></svg></span>
+          <hr>
+          <span><svg><use href="#i-rotate"/></svg></span>
+          <span><svg><use href="#i-camera"/></svg></span>
+          <hr>
+          <span><svg><use href="#i-back"/></svg></span>
+          <span><svg><use href="#i-home"/></svg></span>
+          <span><svg><use href="#i-recents"/></svg></span>
+          <span><svg><use href="#i-bell"/></svg></span>
+        </div>
+        <svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17.2l4.6-4.2 3 6.6 3-1.4-3-6.4h6.2z" fill="#0F1419" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
       </div>
     </div>
+  </section>
 
-    <section id="features" aria-labelledby="features-h">
-      <h2 id="features-h">Everything you'd expect from phone mirroring</h2>
-      <p class="sub">The phone gets its own window on your Mac. Use it like it's in your hand.</p>
-      <div class="grid">
-        <div class="card"><h3>Wireless mirroring</h3><p>Live, hardware-decoded video at up to 60 fps over your Wi-Fi.</p></div>
-        <div class="card"><h3>Full control</h3><p>Click to tap, drag to swipe, scroll, pinch and type with your Mac keyboard.</p></div>
-        <div class="card"><h3>Pair in seconds</h3><p>Scan a QR code, enter a pairing code, or just plug in a USB cable.</p></div>
-        <div class="card"><h3>USB to Wi-Fi, automatically</h3><p>Plug in once. DroidMirror moves the phone to Wi-Fi so you can unplug.</p></div>
-        <div class="card"><h3>Audio and clipboard</h3><p>Hear the phone on your Mac. Copy on one, paste on the other.</p></div>
-        <div class="card"><h3>Caffeine mode</h3><p>Keeps the phone and the Mac awake while you mirror. Click to wake a locked phone.</p></div>
+  <section class="band features" id="features" aria-labelledby="features-h">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="features-h">Use the phone without picking it up.</h2>
+        <p>Answer a message, check a delivery or test your own Android app while you keep working on the Mac. The phone can stay in your bag or on its charger.</p>
       </div>
-    </section>
+      <ul class="flist">
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-mirror"/></svg></span><div><h3>Live screen, up to 60 fps</h3><p>Your Mac's graphics hardware decodes the video, so the window keeps up when you scroll.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span><div><h3>Click, drag, scroll and pinch</h3><p>A click is a tap, a drag is a swipe, two fingers scroll and a trackpad pinch zooms. Right-click goes back.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-keyboard"/></svg></span><div><h3>Type with your Mac keyboard</h3><p>Write messages at full speed, and enter the phone's PIN without touching it.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-sound"/></svg></span><div><h3>Phone audio on the Mac</h3><p>Videos and notification sounds play through your Mac's speakers or headphones. Android 11 or later.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-clip"/></svg></span><div><h3>One clipboard</h3><p>Copy on the phone and paste on the Mac, or the other way round, with ⌘C and ⌘V.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-drop"/></svg></span><div><h3>Drop files onto the phone</h3><p>Drag a file onto the window to send it to Downloads. Drop an APK and it installs.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><div><h3>Caffeine</h3><p>Keeps the phone and the Mac awake while you mirror, then gives the phone back its own screen timeout.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Click to wake</h3><p>A sleeping phone shows a lock card in the window. One click wakes it to its lock screen.</p></div></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span><div><h3>Light on your Mac</h3><p>A native SwiftUI app using about 36 MB of memory, with a menu bar icon and no background helpers.</p></div></li>
+      </ul>
+    </div>
+  </section>
 
-    <section id="how-to" aria-labelledby="howto-h">
-      <h2 id="howto-h">How to mirror an Android phone to a Mac</h2>
-      <p class="sub">About three minutes the first time. After that, DroidMirror reconnects on its own.</p>
+  <section class="band connect" id="connect" aria-labelledby="connect-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="connect-h">How to mirror an Android phone to a Mac</h2>
+        <p>Pick whichever suits your phone. You pair once; DroidMirror reconnects by itself after that, and retries if the Wi&#8209;Fi drops.</p>
+      </div>
+
+      <div class="methods" data-play>
+        <article class="method">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 180">
+              <rect x="34" y="34" width="132" height="88" rx="8" fill="#F3F4F6" stroke="#0F1419" stroke-width="3"/>
+              <path d="M22 130h156l-8 10H30z" fill="#0F1419"/>
+              <rect x="78" y="46" width="44" height="44" rx="3" fill="#fff" stroke="#0F1419" stroke-width="2"/>
+              <g fill="#0F1419"><rect x="83" y="51" width="11" height="11"/><rect x="106" y="51" width="11" height="11"/><rect x="83" y="74" width="11" height="11"/>
+                <rect x="98" y="66" width="5" height="5"/><rect x="106" y="76" width="5" height="5"/><rect x="113" y="70" width="4" height="9"/><rect x="98" y="54" width="4" height="7"/></g>
+              <rect x="70" y="98" width="60" height="6" rx="3" fill="#C8CED5"/>
+              <rect x="212" y="26" width="72" height="136" rx="14" fill="#0F1419"/>
+              <rect x="217" y="31" width="62" height="126" rx="10" fill="#1E2A33"/>
+              <path d="M228 66v-8h8M268 66v-8h-8M228 118v8h8M268 118v8h-8" fill="none" stroke="#3DDC84" stroke-width="3" stroke-linecap="round"/>
+              <rect class="qr-scan" x="230" y="62" width="36" height="3" rx="1.5" fill="#3DDC84"/>
+              <g class="qr-ok"><circle cx="248" cy="92" r="16" fill="#3DDC84"/><path d="M240 92.5l5.5 5.5 10-11" fill="none" stroke="#0F1419" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </svg>
+          </div>
+          <h3>Scan a QR code <small>Android 11+</small></h3>
+          <p>On the phone, open Wireless debugging and tap <em>Pair device with QR code</em>, then point the camera at the code DroidMirror shows.</p>
+        </article>
+
+        <article class="method">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 180">
+              <rect x="36" y="26" width="72" height="136" rx="14" fill="#0F1419"/>
+              <rect x="41" y="31" width="62" height="126" rx="10" fill="#1E2A33"/>
+              <rect x="50" y="62" width="44" height="5" rx="2.5" fill="#6B7A87"/>
+              <text x="72" y="96" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#fff">481 209</text>
+              <rect x="50" y="110" width="44" height="5" rx="2.5" fill="#6B7A87"/>
+              <rect x="146" y="46" width="146" height="96" rx="10" fill="#F3F4F6" stroke="#0F1419" stroke-width="3"/>
+              <rect x="160" y="64" width="118" height="26" rx="6" fill="#fff" stroke="#C8CED5" stroke-width="2"/>
+              <g font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#0F1419">
+                <text class="digit" x="170" y="82">4</text><text class="digit" x="186" y="82">8</text><text class="digit" x="202" y="82">1</text>
+                <text class="digit" x="226" y="82">2</text><text class="digit" x="242" y="82">0</text><text class="digit" x="258" y="82">9</text>
+              </g>
+              <rect x="160" y="102" width="118" height="26" rx="13" fill="#0F1419"/>
+              <text x="219" y="119" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#fff">Pair</text>
+              <g class="code-ok"><circle cx="286" cy="50" r="13" fill="#3DDC84"/><path d="M280 50.5l4 4 8-8.5" fill="none" stroke="#0F1419" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </svg>
+          </div>
+          <h3>Type a pairing code <small>Android 11+</small></h3>
+          <p>Tap <em>Pair device with pairing code</em> on the phone and type its address and six digits into DroidMirror. Phones you've paired before connect by IP.</p>
+        </article>
+
+        <article class="method">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 180">
+              <rect x="20" y="52" width="104" height="70" rx="7" fill="#F3F4F6" stroke="#0F1419" stroke-width="3"/>
+              <path d="M10 128h124l-7 9H17z" fill="#0F1419"/>
+              <rect x="226" y="40" width="58" height="110" rx="12" fill="#0F1419"/>
+              <rect x="230" y="44" width="50" height="102" rx="9" fill="#1E2A33"/>
+              <path class="cable" d="M134 132 C 170 160, 200 162, 255 150" fill="none" stroke="#0F1419" stroke-width="4" stroke-linecap="round"/>
+              <g fill="none" stroke-width="4" stroke-linecap="round">
+                <path class="wave w3" d="M131 46 C 150 20, 200 20, 219 46" stroke="#0A7A45"/>
+                <path class="wave w2" d="M144 54 C 160 37, 190 37, 206 54" stroke="#3DDC84"/>
+                <path class="wave w1" d="M157 62 C 167 52, 183 52, 193 62" stroke="#3DDC84"/>
+              </g>
+              <circle class="pulse" r="5" fill="#0A7A45" style="offset-path: path('M131 46 C 150 20, 200 20, 219 46')"/>
+              <circle class="pulse p2" r="5" fill="#0A7A45" style="offset-path: path('M131 46 C 150 20, 200 20, 219 46')"/>
+              <g font-family="-apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                <text class="lbl-usb" x="255" y="100" fill="#fff">USB</text>
+                <text class="lbl-wifi" x="255" y="100" fill="#3DDC84">Wi&#8209;Fi</text>
+              </g>
+            </svg>
+          </div>
+          <h3>Plug in a USB cable <small>Any Android</small></h3>
+          <p>Turn on USB debugging, plug in and tap <em>Allow</em>. DroidMirror moves the phone to Wi&#8209;Fi for you, so you can unplug the cable and keep going.</p>
+        </article>
+      </div>
+
       <ol class="steps">
-        <li><div><strong>Turn on Developer options</strong><span>On the phone: Settings › About phone › tap <em>Build number</em> 7 times.</span></div></li>
-        <li><div><strong>Open DroidMirror</strong><span>Click <em>Get Started</em> on your Mac.</span></div></li>
-        <li><div><strong>Pair your phone</strong><span>Wireless debugging › <em>Pair device with QR code</em> and scan, or use a pairing code, or plug in a USB cable and tap <em>Allow</em>.</span></div></li>
-        <li><div><strong>Use your phone on your Mac</strong><span>Click to tap, scroll, type. ⌘1 is Home, ⌘2 is Recent apps.</span></div></li>
+        <li><strong>Turn on Developer options.</strong> Settings › About phone › tap Build number 7 times.</li>
+        <li><strong>Open DroidMirror</strong> on your Mac and click Get Started.</li>
+        <li><strong>Pair the phone</strong> with a QR code, a pairing code or a USB cable.</li>
+        <li><strong>Use it.</strong> The phone opens in a window. Next time it connects at launch.</li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section id="install" aria-labelledby="install-h">
-      <h2 id="install-h">Install</h2>
-      <p class="sub">Build from source with Homebrew and Xcode's command-line tools. A signed download is planned.</p>
-<pre><code>brew install scrcpy
-git clone https://github.com/mhdibrahimcn/droidmirror.git
-cd droidmirror &amp;&amp; ./scripts/bundle.sh
-cp -R build/DroidMirror.app /Applications/</code></pre>
-    </section>
-
-    <section id="compare" aria-labelledby="compare-h">
-      <h2 id="compare-h">DroidMirror vs. scrcpy</h2>
-      <p class="sub">DroidMirror runs the open-source scrcpy server on the phone and adds a native Mac app on top.</p>
-      <table>
-        <thead><tr><th scope="col"></th><th scope="col">DroidMirror</th><th scope="col">scrcpy</th></tr></thead>
+  <section class="band shortcuts" id="shortcuts" aria-labelledby="shortcuts-h">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="shortcuts-h">Keyboard shortcuts for the phone</h2>
+        <p>Hover over the window and a side toolbar appears with power, volume, rotate, screenshot, back, home, recent apps and notifications. The common ones also have a key.</p>
+        <p class="try" id="try-hint">Press 1, 2, 3, Esc or K on your keyboard to light up a row.</p>
+      </div>
+      <table class="keys" aria-describedby="try-hint">
+        <caption class="sr">Mac keys and what they do on the phone</caption>
         <tbody>
-          <tr><td>Native Mac window and menu bar app</td><td class="yes">Yes</td><td>No (command line)</td></tr>
-          <tr><td>QR code and pairing-code setup</td><td class="yes">Yes</td><td>No</td></tr>
-          <tr><td>Automatic USB to Wi-Fi switch</td><td class="yes">Yes</td><td>Manual</td></tr>
-          <tr><td>Auto-reconnect</td><td class="yes">Yes</td><td>No</td></tr>
-          <tr><td>Keeps phone and Mac awake</td><td class="yes">Yes</td><td>Phone only</td></tr>
-          <tr><td>Windows and Linux</td><td>No</td><td class="yes">Yes</td></tr>
+          <tr data-key="click"><th scope="row">Tap · swipe</th><td><kbd>Click</kbd> <kbd>Drag</kbd></td></tr>
+          <tr data-key="escape"><th scope="row">Back</th><td><kbd>Esc</kbd> <kbd>⌘</kbd><kbd>[</kbd></td></tr>
+          <tr data-key="1"><th scope="row">Home</th><td><kbd>⌘</kbd><kbd>1</kbd></td></tr>
+          <tr data-key="2"><th scope="row">Recent apps</th><td><kbd>⌘</kbd><kbd>2</kbd></td></tr>
+          <tr data-key="3"><th scope="row">Notifications</th><td><kbd>⌘</kbd><kbd>3</kbd></td></tr>
+          <tr data-key="4"><th scope="row">Quick settings</th><td><kbd>⌘</kbd><kbd>4</kbd></td></tr>
+          <tr data-key="c"><th scope="row">Copy · paste</th><td><kbd>⌘</kbd><kbd>C</kbd> <kbd>⌘</kbd><kbd>V</kbd></td></tr>
+          <tr data-key="arrowup"><th scope="row">Volume up · down</th><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↑</kbd> <kbd>↓</kbd></td></tr>
+          <tr data-key="k"><th scope="row">Caffeine on · off</th><td><kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd></td></tr>
+          <tr data-key="0"><th scope="row">Window size</th><td><kbd>⌘</kbd><kbd>+</kbd> <kbd>⌘</kbd><kbd>−</kbd> <kbd>⌘</kbd><kbd>0</kbd></td></tr>
         </tbody>
       </table>
-    </section>
+    </div>
+  </section>
 
-    <section id="faq" aria-labelledby="faq-h">
-      <h2 id="faq-h">Frequently asked questions</h2>
-      <details open><summary>Is there an iPhone Mirroring equivalent for Android on Mac?</summary>
-        <p>Yes. DroidMirror shows an Android phone in its own window on macOS and lets you use it with your mouse and keyboard, wirelessly, similar to iPhone Mirroring.</p></details>
-      <details><summary>Can I mirror my Android phone to my Mac without a cable?</summary>
-        <p>Yes. On Android 11 and later, pair once over Wi-Fi with a QR code or pairing code. On older phones, connect a USB cable once and DroidMirror switches the connection to Wi-Fi automatically.</p></details>
-      <details><summary>Is DroidMirror free?</summary>
-        <p>Yes. DroidMirror is free and open source, and builds on the open-source scrcpy server.</p></details>
-      <details><summary>Do I need to root my phone or install an app on it?</summary>
-        <p>No. DroidMirror uses Android's built-in debugging (adb). A small server runs only while mirroring and is removed when the session ends.</p></details>
-      <details><summary>Does DroidMirror play phone audio on the Mac?</summary>
-        <p>Yes, on Android 11 and later.</p></details>
-      <details><summary>Is my screen sent over the internet?</summary>
-        <p>No. Video, audio and input travel only between the phone and the Mac over the local network or a USB cable. There are no accounts, servers or analytics.</p></details>
-      <details><summary>How is DroidMirror different from scrcpy?</summary>
-        <p>DroidMirror uses the scrcpy server on the phone but replaces the desktop side with a native Mac app: QR and code pairing, automatic USB-to-Wi-Fi, reconnects, Caffeine mode, a menu bar icon and a Mac-style window.</p></details>
-      <details><summary>Which Android phones and Macs work?</summary>
-        <p>Android 5 or later with Developer options enabled (wireless pairing and audio need Android 11+), on Intel or Apple silicon Macs running macOS 14 Sonoma or later.</p></details>
-    </section>
-  </main>
+  <section class="band privacy" id="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="privacy-h">Your phone screen never leaves your desk.</h2>
+        <p>DroidMirror talks to the phone directly, over your own Wi&#8209;Fi or a cable. There is no cloud relay in between.</p>
+      </div>
+      <div class="pgrid">
+        <div><svg aria-hidden="true"><use href="#i-wifi"/></svg><h3>Local only</h3><p>Video, audio and input travel between the phone and the Mac on your network or a USB cable, nowhere else.</p></div>
+        <div><svg aria-hidden="true"><use href="#i-lock"/></svg><h3>No account, no analytics</h3><p>Nothing to sign up for and nothing reported home. It works on a network with no internet at all.</p></div>
+        <div><svg aria-hidden="true"><use href="#i-refresh"/></svg><h3>Nothing left on the phone</h3><p>A small server runs only while you mirror. When you disconnect it stops and the phone's screen timeout is restored.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    DroidMirror by <a href="https://github.com/conceptmates">Conceptmates</a>, Apache-2.0. Uses the
-    <a href="https://github.com/Genymobile/scrcpy">scrcpy</a> server and Android adb (Apache-2.0).
-    The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
-    Not affiliated with Google or Apple. Android is a trademark of Google LLC; iPhone and Mac are trademarks of Apple Inc.
-  </footer>
-</div>
+  <section class="band compare" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="compare-h">DroidMirror and scrcpy on a Mac</h2>
+        <p>DroidMirror runs the open-source scrcpy server on the phone and replaces the desktop side with a native Mac app. If you've wanted a scrcpy GUI for Mac, this is one.</p>
+      </div>
+      <table class="ctable">
+        <thead><tr><th scope="col">On a Mac</th><th scope="col">DroidMirror</th><th scope="col">scrcpy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mac window, menu bar icon and settings</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Yes</td><td>Command line</td></tr>
+          <tr><th scope="row">Pair by QR code or pairing code</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Yes</td><td>Separate adb steps</td></tr>
+          <tr><th scope="row">USB to Wi&#8209;Fi switch</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Automatic</td><td>Manual</td></tr>
+          <tr><th scope="row">Reconnect after Wi&#8209;Fi drops</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Automatic</td><td>Restart it</td></tr>
+          <tr><th scope="row">Keep the Mac awake while mirroring</th><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Yes</td><td>No</td></tr>
+          <tr><th scope="row">Windows and Linux</th><td><svg aria-hidden="true"><use href="#i-dash"/></svg>No</td><td class="y"><svg aria-hidden="true"><use href="#i-check"/></svg>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band install" id="install" aria-labelledby="install-h">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="install-h">Install DroidMirror on your Mac</h2>
+        <p>For now you build it from source; a signed download is planned. It takes about a minute with Homebrew and Apple's command-line tools.</p>
+        <ul class="reqs">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Mac:</strong> macOS 14 Sonoma or later, Intel or Apple silicon.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Phone:</strong> Android 5 or later with Developer options. Android 11+ for wireless pairing and audio.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Bundled:</strong> adb and the scrcpy server ship inside the app.</span></li>
+        </ul>
+      </div>
+      <div class="code">
+        <button class="copy" type="button" data-copy="brew install scrcpy
+git clone https://github.com/mhdibrahimcn/droidmirror.git
+cd droidmirror
+./scripts/bundle.sh
+cp -R build/DroidMirror.app /Applications/">Copy commands</button>
+<pre><code><span class="c"># the scrcpy server gets bundled into the app</span>
+<span class="p">$ </span>brew install scrcpy
+<span class="p">$ </span>git clone https://github.com/mhdibrahimcn/droidmirror.git
+<span class="p">$ </span>cd droidmirror
+<span class="p">$ </span>./scripts/bundle.sh
+<span class="p">$ </span>cp -R build/DroidMirror.app /Applications/</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="faq-h">Questions about mirroring Android on a Mac</h2>
+        <p>Something else? <a href="https://github.com/mhdibrahimcn/droidmirror/issues">Open an issue on GitHub</a>.</p>
+      </div>
+      <div>
+        <details open><summary>Is there an iPhone Mirroring for Android phones on a Mac?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>Yes. DroidMirror opens an Android phone in its own window on macOS and lets you use it with your mouse, trackpad and keyboard, over Wi&#8209;Fi, much like iPhone Mirroring does for iPhone.</p></details>
+        <details><summary>How do I mirror my Android phone to my Mac?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>Turn on Developer options on the phone, open DroidMirror on the Mac, then scan its QR code from Wireless debugging, type a pairing code, or plug in a USB cable and tap Allow. The phone appears in a window on the Mac.</p></details>
+        <details><summary>Can I mirror an Android phone to a Mac without a cable?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>Yes. On Android 11 and later, pair once over Wi&#8209;Fi with a QR code or a pairing code. On older phones, connect a USB cable once and DroidMirror switches the connection to Wi&#8209;Fi so you can unplug it.</p></details>
+        <details><summary>Is DroidMirror free?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>Yes. DroidMirror is free and open source under the Apache License 2.0. It uses the open-source scrcpy server on the phone.</p></details>
+        <details><summary>Do I need to root my phone or install an app on it?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>No. DroidMirror uses Android's built-in debugging (adb). A small server runs on the phone only while you mirror and is removed when the session ends.</p></details>
+        <details><summary>Does DroidMirror play the phone's audio on the Mac?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>Yes, on Android 11 and later. Audio can be turned off in Settings.</p></details>
+        <details><summary>Is my phone screen sent over the internet?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>No. Video, audio and input travel only between the phone and the Mac, over your local network or a USB cable. DroidMirror has no accounts, servers or analytics.</p></details>
+        <details><summary>Is DroidMirror a GUI for scrcpy on Mac?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>It runs the scrcpy server on the phone but replaces the desktop side with its own native Mac app: QR and pairing-code setup, automatic USB to Wi&#8209;Fi, auto-reconnect, Caffeine mode, a menu bar icon and a Mac-style window.</p></details>
+        <details><summary>Which Android phones and Macs does DroidMirror support?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <p>Android 5 or later with Developer options turned on; wireless pairing and audio need Android 11 or later. Macs with Intel or Apple silicon running macOS 14 Sonoma or later.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <img src="icon.webp" alt="DroidMirror app icon: a phone with the Android robot on a grey tile" width="96" height="96" loading="lazy">
+      <h2 id="close-h">Put your Android phone on your Mac.</h2>
+      <p>Free and open source. Build it in a minute, pair once, and it's there every time you open your Mac.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#install">Install DroidMirror<svg aria-hidden="true" data-nudge><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/mhdibrahimcn/droidmirror"><svg aria-hidden="true"><use href="#i-github"/></svg>Star on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#top"><img src="icon.webp" alt="" width="30" height="30" loading="lazy">DroidMirror</a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/mhdibrahimcn/droidmirror">Source code</a>
+        <a href="https://github.com/mhdibrahimcn/droidmirror/blob/main/README.md">README</a>
+        <a href="https://github.com/mhdibrahimcn/droidmirror/issues">Report a problem</a>
+        <a href="https://github.com/mhdibrahimcn/droidmirror/blob/main/LICENSE">License</a>
+        <a href="llms.txt">llms.txt</a>
+      </nav>
+    </div>
+    <small>DroidMirror is licensed under Apache-2.0 and bundles the <a href="https://github.com/Genymobile/scrcpy">scrcpy</a> server and Android adb (Apache-2.0). The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Not affiliated with Google or Apple. Android is a trademark of Google LLC; iPhone and Mac are trademarks of Apple Inc.</small>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Hero: put the pointer and the tap ripple on the target app, from the real layout.
+  const desk = document.querySelector(".desk"), tile = document.querySelector(".tile.target");
+  const pointer = document.querySelector(".pointer"), ripple = document.querySelector(".ripple"), screen = document.querySelector(".screen");
+  const place = () => {
+    const d = desk.getBoundingClientRect(), t = tile.getBoundingClientRect(), s = screen.getBoundingClientRect();
+    const cx = t.left + t.width * .55, cy = t.top + t.height * .55;
+    pointer.style.left = (cx - d.left - 4) + "px"; pointer.style.top = (cy - d.top - 2) + "px";
+    ripple.style.left = (t.left + t.width / 2 - s.left) + "px"; ripple.style.top = (t.top + t.height / 2 - s.top) + "px";
+  };
+  place();
+  setTimeout(place, 1150); // re-measure once the phone has settled, before the pointer shows
+  addEventListener("resize", place, { passive: true });
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
+
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // The connect illustrations play once when they scroll into view.
+  const play = document.querySelector("[data-play]");
+  if (play) {
+    if (reduce || !("IntersectionObserver" in window)) play.classList.add("play");
+    else new IntersectionObserver((entries, io) => {
+      if (entries.some(e => e.isIntersecting)) { play.classList.add("play"); io.disconnect(); }
+    }, { threshold: 0.35 }).observe(play);
+  }
+
+  // Shortcuts: pressing a key lights up its row.
+  const rows = new Map([...document.querySelectorAll(".keys tr[data-key]")].map(r => [r.dataset.key, r]));
+  const alias = { v: "c", arrowdown: "arrowup", "[": "escape", "+": "0", "-": "0" };
+  addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input, textarea, [contenteditable]")) return;
+    const k = e.key.toLowerCase();
+    const row = rows.get(alias[k] || k);
+    if (!row) return;
+    row.classList.remove("hit"); void row.offsetWidth; row.classList.add("hit");
+    clearTimeout(row._t); row._t = setTimeout(() => row.classList.remove("hit"), 700);
+  });
+
+  // Copy the install commands.
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+    catch { b.textContent = "Select the text to copy"; }
+    setTimeout(() => (b.textContent = "Copy commands"), 1800);
+  }));
+})();
+</script>
 </body>
 </html>

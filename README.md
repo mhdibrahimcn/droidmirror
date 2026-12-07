@@ -1,13 +1,28 @@
-# DroidMirror: Mirror and Control Your Android Phone on Your Mac
+# DroidMirror: Mirror and Control Your Android Phone on a Mac
 
-<img src="docs/icon.png" width="128" alt="DroidMirror app icon: a phone with the Android robot on a grey tile">
+<img src="docs/icon.png" width="112" alt="DroidMirror app icon: a phone with the Android robot on a grey tile">
 
 **DroidMirror is a free, open-source macOS app that mirrors your Android phone's screen to your Mac and lets
-you control it with your mouse, trackpad and keyboard, over Wi-Fi or USB.** It brings the phone-mirroring
-experience Mac users know from iPhone to Android phones: a phone-shaped window, QR-code pairing, audio,
-clipboard sync and automatic reconnects. No root, no app to install on the phone.
+you control it with your mouse, trackpad and keyboard, over Wi-Fi or USB.** It is an iPhone Mirroring
+alternative for Android phones and a native scrcpy GUI for Mac: a phone-shaped window, QR-code pairing,
+phone audio, clipboard sync and automatic reconnects. No root, and nothing to install on the phone.
 
-<img src="docs/mirroring.png" width="260" alt="DroidMirror window mirroring an Android phone, with the side toolbar"> <img src="docs/setup-code.png" width="260" alt="DroidMirror setup screen: pair an Android phone with a pairing code">
+[Website](https://mhdibrahimcn.github.io/droidmirror/) ·
+[Install](#download-and-install) ·
+[How to connect](#how-to-mirror-an-android-phone-to-a-mac) ·
+[Shortcuts](#keyboard-shortcuts) ·
+[FAQ](#faq)
+
+<img src="docs/og.png" width="720" alt="DroidMirror: your Android phone, on your Mac">
+
+<img src="docs/setup-code.png" width="240" alt="DroidMirror setup screen: pair an Android phone with a pairing code"> <img src="docs/mirroring.png" width="240" alt="DroidMirror window with the emulator-style side toolbar and the click-to-wake card">
+
+| | |
+|---|---|
+| **Mac** | macOS 14 Sonoma or later, Intel or Apple silicon |
+| **Phone** | Android 5+ with Developer options (Android 11+ for wireless pairing and audio) |
+| **Connect** | QR code, pairing code, IP address, or USB (switches to Wi-Fi automatically) |
+| **Price** | Free, Apache-2.0 |
 
 ## Features
 
