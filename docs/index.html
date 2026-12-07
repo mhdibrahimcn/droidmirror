@@ -209,7 +209,8 @@ p { margin: 0; text-wrap: pretty; }
 .nav .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
 /* Hero */
-.hero { min-height: calc(100svh - 64px); display: flex; align-items: center; padding: 32px 0 56px; }
+.hero { display: flex; align-items: center; padding: clamp(28px, 5vh, 64px) 0 clamp(48px, 8vh, 96px); }
+@media (min-width: 1600px) { :root { --wrap: 1360px; } }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero h1 { max-width: 11ch; }
 .lede { margin-top: 22px; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 32em; }
@@ -283,9 +284,7 @@ p { margin: 0; text-wrap: pretty; }
 .js .side { opacity: 0; transform: translateX(-10px); }
 .js.ready .side { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) .9s, transform .7s var(--ease-out) .9s; }
 .js .pointer { opacity: 0; }
-.js.ready .pointer { animation: pointer-in 1.6s var(--ease-out) 1.2s forwards; }
-.js.ready .tile.target { animation: tile-press .5s var(--ease-out) 2.25s; }
-.js.ready .ripple { animation: ripple .7s var(--ease-out) 2.25s; }
+.pointer { left: 0; top: 0; will-change: transform; }
 @keyframes pointer-in {
   0% { opacity: 0; transform: translate(60px, 50px); }
   20% { opacity: 1; }
@@ -460,6 +459,43 @@ footer small { font-size: 13px; line-height: 1.6; }
   .qr-ok, .digit, .code-ok, .wave, .lbl-wifi { opacity: 1 !important; transform: none !important; }
   .cable, .lbl-usb { opacity: 0 !important; }
 }
+
+/* Hero demo: a looping, video-like walkthrough driven by the script at the end. */
+.layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; overflow: hidden; }
+.maps { background: #E8EEE4; color: #0F1419; }
+.maps svg.roads { position: absolute; inset: 0; width: 100%; height: 100%; }
+.maps .q { position: absolute; top: 10cqi; left: 6cqi; right: 6cqi; height: 11cqi; border-radius: 99px; background: #fff;
+  box-shadow: 0 1cqi 3cqi rgba(0,0,0,.12); display: flex; align-items: center; gap: 3cqi; padding: 0 4cqi; font: 500 4.4cqi/1 var(--text); color: #5B6470; }
+.maps .q i { width: 4cqi; height: 4cqi; border-radius: 50%; border: .9cqi solid #1FA463; }
+.maps .pin { position: absolute; left: 52%; top: 33%; width: 9cqi; height: 9cqi; transform: translate(-50%, -100%); color: #E5484D; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: #fff; border-radius: 7cqi 7cqi 0 0;
+  box-shadow: 0 -1cqi 4cqi rgba(0,0,0,.08); padding: 3cqi 6cqi 0; overflow: hidden; }
+.sheet .grab { width: 12cqi; height: 1.2cqi; border-radius: 9px; background: #D5D9DE; margin: 0 auto 4cqi; }
+.sheet .list { will-change: transform; }
+.sheet .row { display: grid; grid-template-columns: 11cqi 1fr auto; gap: 3.5cqi; align-items: center; padding: 3cqi 0; border-bottom: 1px solid #EEF0F2; }
+.sheet .row b { display: block; font: 600 4.4cqi/1.2 var(--text); color: #0F1419; }
+.sheet .row small { display: block; font: 400 3.6cqi/1.3 var(--text); color: #5B6470; }
+.sheet .row em { font: 600 3.6cqi/1 var(--text); font-style: normal; color: #0A7A45; }
+.sheet .ic { width: 11cqi; height: 11cqi; border-radius: 3cqi; display: grid; place-items: center; color: #fff; }
+.sheet .ic svg { width: 6cqi; height: 6cqi; }
+.banner { position: absolute; top: 3.5cqi; left: 4cqi; right: 4cqi; z-index: 3; display: grid; grid-template-columns: 9cqi 1fr; gap: 3cqi; align-items: center;
+  padding: 3.2cqi; border-radius: 5cqi; background: rgba(255,255,255,.94); color: #0F1419; box-shadow: 0 2cqi 6cqi rgba(0,0,0,.18);
+  transform: translateY(-140%); opacity: 0; }
+.banner .ic { width: 9cqi; height: 9cqi; border-radius: 2.6cqi; background: #2F6FED; color: #fff; display: grid; place-items: center; }
+.banner .ic svg { width: 5cqi; height: 5cqi; }
+.banner b { display: block; font: 600 3.9cqi/1.2 var(--text); }
+.banner span { display: block; font: 400 3.7cqi/1.3 var(--text); color: #3A424C; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 4; pointer-events: none; }
+.shot { position: absolute; z-index: 5; width: 11%; aspect-ratio: 9 / 19.5; right: 9%; bottom: 13%; border-radius: 9px; overflow: hidden;
+  border: 2px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,.28); background: linear-gradient(#E8EEE4 0 50%, #fff 50%); opacity: 0; pointer-events: none; }
+.shot::before { content: ""; position: absolute; left: 50%; top: 22%; width: 18%; aspect-ratio: 1; border-radius: 50% 50% 50% 0; background: #E5484D; transform: translateX(-50%) rotate(-45deg); }
+.side span.hit { background: rgba(15,20,25,.12); }
+.demo-toggle { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: rgba(255,255,255,.78); color: #0F1419; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+@supports (backdrop-filter: blur(1px)) { .demo-toggle { backdrop-filter: blur(10px); } }
+.demo-toggle:focus-visible { outline: 2px solid #0F1419; outline-offset: 2px; }
+.demo-toggle svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .demo-toggle { display: none; } }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -539,7 +575,7 @@ footer small { font-size: 13px; line-height: 1.6; }
         </ul>
       </div>
 
-      <div class="desk" role="img" aria-label="A Mac desktop with the DroidMirror window open: an Android home screen inside a phone-shaped window, a title bar with Home and Recent Apps buttons, and a side toolbar with Caffeine, power, volume, rotate, screenshot, back, home, recent apps and notifications.">
+      <div class="desk" role="img" aria-label="Animated demo of DroidMirror on a Mac: the mouse opens a maps app on the mirrored Android phone, scrolls a list, a message notification arrives, a screenshot is taken from the side toolbar and the app is closed with Home. The window shows an Android home screen inside a phone-shaped window, a title bar with Home and Recent Apps buttons, and a side toolbar with Caffeine, power, volume, rotate, screenshot, back, home, recent apps and notifications.">
         <div class="menubar" aria-hidden="true">
           <div class="left"><img src="favicon-32.png" alt="" width="15" height="15"><b>DroidMirror</b><span class="hide-s">File</span><span class="hide-s">Phone</span><span class="hide-s">View</span><span class="hide-s">Window</span></div>
           <div class="right"><svg><use href="#i-wifi"/></svg><span>Mon 7 Dec&nbsp; 12:30</span></div>
@@ -568,6 +604,27 @@ footer small { font-size: 13px; line-height: 1.6; }
                 <span class="tile t7"><svg><use href="#i-camera"/></svg></span>
               </div>
               <div class="search"><i></i></div>
+              <div class="layer maps">
+                <svg class="roads" viewBox="0 0 100 216" preserveAspectRatio="none" aria-hidden="true">
+                  <rect width="100" height="216" fill="#E8EEE4"/>
+                  <path d="M-5 60 C30 70 60 40 105 55" stroke="#fff" stroke-width="5" fill="none"/>
+                  <path d="M20 -5 C25 40 45 70 40 120" stroke="#fff" stroke-width="4" fill="none"/>
+                  <path d="M-5 95 L105 85" stroke="#FFE7A8" stroke-width="4" fill="none"/>
+                  <path d="M70 -5 C65 30 80 60 75 120" stroke="#fff" stroke-width="3" fill="none"/>
+                  <rect x="48" y="62" width="16" height="12" rx="2" fill="#CFE6C8"/><rect x="5" y="70" width="12" height="10" rx="2" fill="#CFE6C8"/>
+                </svg>
+                <div class="q"><i></i>Coffee near me</div>
+                <svg class="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22s7-6.2 7-12A7 7 0 0 0 5 10c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+                <div class="sheet"><div class="grab"></div><div class="list">
+                  <div class="row"><span class="ic" style="background:#1FA463"><svg><use href="#a-pin"/></svg></span><span><b>Corner Roasters</b><small>Café · 350 m</small></span><em>4 min</em></div>
+                  <div class="row"><span class="ic" style="background:#E8A33D"><svg><use href="#a-pin"/></svg></span><span><b>Little Bean</b><small>Café · 600 m</small></span><em>8 min</em></div>
+                  <div class="row"><span class="ic" style="background:#2F6FED"><svg><use href="#a-pin"/></svg></span><span><b>Harbour Coffee</b><small>Café · 900 m</small></span><em>11 min</em></div>
+                  <div class="row"><span class="ic" style="background:#8A5CF6"><svg><use href="#a-pin"/></svg></span><span><b>The Daily Grind</b><small>Café · 1.2 km</small></span><em>15 min</em></div>
+                  <div class="row"><span class="ic" style="background:#E5484D"><svg><use href="#a-pin"/></svg></span><span><b>Brew Lab</b><small>Café · 1.5 km</small></span><em>18 min</em></div>
+                </div></div>
+              </div>
+              <div class="banner"><span class="ic"><svg><use href="#a-chat"/></svg></span><span><b>Messages · now</b><span>Sam: On my way, see you at Corner Roasters</span></span></div>
+              <div class="flash"></div>
             </div>
           </div>
         </div>
@@ -578,13 +635,15 @@ footer small { font-size: 13px; line-height: 1.6; }
           <span><svg><use href="#i-voldown"/></svg></span>
           <hr>
           <span><svg><use href="#i-rotate"/></svg></span>
-          <span><svg><use href="#i-camera"/></svg></span>
+          <span data-btn="camera"><svg><use href="#i-camera"/></svg></span>
           <hr>
           <span><svg><use href="#i-back"/></svg></span>
-          <span><svg><use href="#i-home"/></svg></span>
+          <span data-btn="home"><svg><use href="#i-home"/></svg></span>
           <span><svg><use href="#i-recents"/></svg></span>
           <span><svg><use href="#i-bell"/></svg></span>
         </div>
+        <div class="shot" aria-hidden="true"></div>
+        <button class="demo-toggle" type="button" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
         <svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17.2l4.6-4.2 3 6.6 3-1.4-3-6.4h6.2z" fill="#0F1419" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
       </div>
     </div>
@@ -844,19 +903,107 @@ cp -R build/DroidMirror.app /Applications/">Copy commands</button>
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Hero: put the pointer and the tap ripple on the target app, from the real layout.
-  const desk = document.querySelector(".desk"), tile = document.querySelector(".tile.target");
-  const pointer = document.querySelector(".pointer"), ripple = document.querySelector(".ripple"), screen = document.querySelector(".screen");
-  const place = () => {
-    const d = desk.getBoundingClientRect(), t = tile.getBoundingClientRect(), s = screen.getBoundingClientRect();
-    const cx = t.left + t.width * .55, cy = t.top + t.height * .55;
-    pointer.style.left = (cx - d.left - 4) + "px"; pointer.style.top = (cy - d.top - 2) + "px";
-    ripple.style.left = (t.left + t.width / 2 - s.left) + "px"; ripple.style.top = (t.top + t.height / 2 - s.top) + "px";
+  // Hero demo: a looping, video-like walkthrough. Pauses off-screen, in hidden tabs, on request,
+  // and never runs with reduced motion.
+  const desk = document.querySelector(".desk"), screen = document.querySelector(".screen");
+  const pointer = document.querySelector(".pointer"), ripple = document.querySelector(".ripple");
+  const maps = document.querySelector(".maps"), list = document.querySelector(".sheet .list");
+  const banner = document.querySelector(".banner"), flash = document.querySelector(".flash"), shot = document.querySelector(".shot");
+  const tile = document.querySelector(".tile.target");
+  const btn = n => document.querySelector(`.side [data-btn="${n}"]`);
+  const toggle = document.querySelector(".demo-toggle");
+  const ease = "cubic-bezier(.65,0,.35,1)", out = "cubic-bezier(.16,1,.3,1)";
+  let cur = { x: 0, y: 0 }, visible = true, paused = false, waiters = [];
+
+  const gate = () => visible && !paused && !document.hidden;
+  const release = () => { if (gate()) { waiters.forEach(r => r()); waiters = []; } };
+  const ready = () => gate() ? Promise.resolve() : new Promise(r => waiters.push(r));
+  const wait = async ms => { await ready(); await new Promise(r => setTimeout(r, ms)); await ready(); };
+  const anim = (el, kf, o) => el.animate(kf, { fill: "forwards", ...o }).finished;
+
+  // Point inside an element, in desk coordinates (re-measured every step, so resizes are fine).
+  const at = (el, fx = .5, fy = .5) => {
+    const d = desk.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - d.left + r.width * fx, y: r.top - d.top + r.height * fy };
   };
-  place();
-  setTimeout(place, 1150); // re-measure once the phone has settled, before the pointer shows
-  addEventListener("resize", place, { passive: true });
+  const move = async (p, ms = 900) => {
+    await ready();
+    const from = `translate(${cur.x - 4}px, ${cur.y - 2}px)`, to = `translate(${p.x - 4}px, ${p.y - 2}px)`;
+    cur = p;
+    await anim(pointer, [{ transform: from, opacity: 1 }, { transform: to, opacity: 1 }], { duration: ms, easing: ease });
+  };
+  const tap = async el => {
+    const s = screen.getBoundingClientRect(), d = desk.getBoundingClientRect();
+    pointer.animate([{ scale: 1 }, { scale: .84 }, { scale: 1 }], { duration: 260, easing: out, composite: "add" });
+    if (el && screen.contains(el)) {
+      ripple.style.left = (cur.x + d.left - s.left) + "px"; ripple.style.top = (cur.y + d.top - s.top) + "px";
+      ripple.animate([{ transform: "translate(-50%,-50%) scale(0)", opacity: .9 }, { transform: "translate(-50%,-50%) scale(2.2)", opacity: 0 }], { duration: 650, easing: out });
+      el.animate([{ transform: "none" }, { transform: "scale(.9)" }, { transform: "none" }], { duration: 380, easing: out });
+    } else if (el) {
+      el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 320);
+    }
+    await wait(260);
+  };
+  const origin = () => {
+    const s = screen.getBoundingClientRect(), t = tile.getBoundingClientRect();
+    return `${t.left + t.width / 2 - s.left}px ${t.top + t.height / 2 - s.top}px`;
+  };
+
+  const loop = async () => {
+    const home = at(screen, .5, .85);
+    cur = { x: home.x + 70, y: home.y + 40 };
+    await anim(pointer, [{ transform: `translate(${cur.x}px, ${cur.y}px)`, opacity: 0 }, { transform: `translate(${cur.x}px, ${cur.y}px)`, opacity: 1 }], { duration: 300 });
+    for (;;) {
+      await wait(700);
+      // 1. Open Maps from the home screen.
+      await move(at(tile, .55, .55));
+      await tap(tile);
+      maps.style.transformOrigin = origin();
+      await anim(maps, [{ opacity: 0, transform: "scale(.18)", borderRadius: "40%" }, { opacity: 1, transform: "none", borderRadius: "0" }], { duration: 520, easing: out });
+      await wait(700);
+      // 2. Drag the results list up, like scrolling with the trackpad.
+      const sheet = list.parentElement;
+      await move(at(sheet, .55, .62), 700);
+      await tap(sheet);
+      const up = at(sheet, .55, .25);
+      await Promise.all([move(up, 900), anim(list, [{ transform: "none" }, { transform: "translateY(-38%)" }], { duration: 900, easing: ease })]);
+      await wait(500);
+      // 3. A notification arrives.
+      await anim(banner, [{ transform: "translateY(-140%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: out });
+      await wait(1900);
+      await anim(banner, [{ transform: "none", opacity: 1 }, { transform: "translateY(-140%)", opacity: 0 }], { duration: 420, easing: ease });
+      // 4. Screenshot from the side toolbar: flash, then a thumbnail like macOS.
+      await move(at(btn("camera")), 900);
+      await tap(btn("camera"));
+      flash.animate([{ opacity: 0 }, { opacity: .85 }, { opacity: 0 }], { duration: 360, easing: "ease-out" });
+      await anim(shot, [{ opacity: 0, transform: "translateX(40%) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: out });
+      await wait(1600);
+      await anim(shot, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(60%)" }], { duration: 380, easing: ease });
+      // 5. Home closes the app back into its icon.
+      await move(at(btn("home")), 700);
+      await tap(btn("home"));
+      maps.style.transformOrigin = origin();
+      await anim(maps, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.18)" }], { duration: 420, easing: ease });
+      list.animate([{ transform: "none" }], { duration: 1, fill: "forwards" });
+      await move(at(screen, .62, .78), 900);
+      await wait(1400);
+    }
+  };
+
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
+  if (!reduce && "animate" in pointer) {
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); release(); }, { threshold: .2 }).observe(desk);
+    document.addEventListener("visibilitychange", release);
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.setAttribute("aria-label", paused ? "Play the demo" : "Pause the demo");
+      toggle.querySelector(".ico").setAttribute("d", paused ? "M8 5l11 7-11 7z" : "M8 5h3v14H8zM13 5h3v14h-3z");
+      document.getAnimations().forEach(a => desk.contains(a.effect && a.effect.target) && (paused ? a.pause() : a.play()));
+      release();
+    });
+    setTimeout(() => loop(), 1300); // after the hero entrance settles
+  }
 
   const nav = document.querySelector(".nav");
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
