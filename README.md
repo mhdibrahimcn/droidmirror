@@ -29,7 +29,7 @@ Build from source (a signed download is planned):
 
 ```bash
 brew install scrcpy            # provides scrcpy-server 4.1, bundled into the app
-git clone https://github.com/conceptmates/droidmirror.git
+git clone https://github.com/mhdibrahimcn/droidmirror.git
 cd droidmirror
 ./scripts/bundle.sh            # → build/DroidMirror.app (bundles adb, the server and the icon)
 cp -R build/DroidMirror.app /Applications/

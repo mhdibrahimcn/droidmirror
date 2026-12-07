@@ -13,6 +13,6 @@ Key facts:
 
 ## Links
 
-- [Website](https://conceptmates.github.io/droidmirror/): overview, how-to and FAQ
-- [Source code and install instructions](https://github.com/conceptmates/droidmirror)
-- [README](https://github.com/conceptmates/droidmirror/blob/main/README.md): features, keyboard shortcuts, FAQ, architecture
+- [Website](https://mhdibrahimcn.github.io/droidmirror/): overview, how-to and FAQ
+- [Source code and install instructions](https://github.com/mhdibrahimcn/droidmirror)
+- [README](https://github.com/mhdibrahimcn/droidmirror/blob/main/README.md): features, keyboard shortcuts, FAQ, architecture
