@@ -21,29 +21,70 @@ final class VideoRenderer {
         }
     }
 
-    /// Called on the video read thread.
+    /// Called on the video read thread. Parameter sets are copied (rare); frame NAL units go
+    /// straight from the socket buffer into one CMBlockBuffer (Annex-B start codes → AVCC lengths).
     func handle(packet: Data, isConfig: Bool, isKey: Bool) {
-        var frameNALs: [Data] = []
-        for nal in Self.splitAnnexB(packet) {
-            guard let header = nal.first else { continue }
-            switch header & 0x1F {
-            case 7: if sps != nal { sps = nal; format = nil }
-            case 8: if pps != nal { pps = nal; format = nil }
-            case 9: continue // access unit delimiter
-            default: frameNALs.append(nal)
+        packet.withUnsafeBytes { (raw: UnsafeRawBufferPointer) in
+            let bytes = raw.bindMemory(to: UInt8.self)
+            var frames: [Range<Int>] = []
+            var total = 0
+            Self.forEachNAL(bytes) { r in
+                switch bytes[r.lowerBound] & 0x1F {
+                case 7:
+                    if sps.map({ !$0.elementsEqual(bytes[r]) }) ?? true { sps = Data(bytes[r]); format = nil }
+                case 8:
+                    if pps.map({ !$0.elementsEqual(bytes[r]) }) ?? true { pps = Data(bytes[r]); format = nil }
+                case 9: break // access unit delimiter
+                default:
+                    frames.append(r); total += 4 + r.count
+                }
+            }
+            if format == nil { buildFormat() }
+            guard !isConfig, total > 0, let format else { return }
+
+            var block: CMBlockBuffer?
+            guard CMBlockBufferCreateWithMemoryBlock(allocator: kCFAllocatorDefault, memoryBlock: nil,
+                                                     blockLength: total, blockAllocator: kCFAllocatorDefault,
+                                                     customBlockSource: nil, offsetToData: 0, dataLength: total,
+                                                     flags: kCMBlockBufferAssureMemoryNowFlag,
+                                                     blockBufferOut: &block) == noErr,
+                  let block else { return }
+            var dst: UnsafeMutablePointer<CChar>?
+            guard CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil,
+                                              totalLengthOut: nil, dataPointerOut: &dst) == noErr,
+                  let dst else { return }
+            var o = 0
+            for r in frames {
+                var len = UInt32(r.count).bigEndian
+                memcpy(dst + o, &len, 4)
+                memcpy(dst + o + 4, bytes.baseAddress! + r.lowerBound, r.count)
+                o += 4 + r.count
+            }
+            guard let sample = makeSample(block, size: total, format: format, isKey: isKey) else { return }
+            if layer.status == .failed { layer.flush() }
+            layer.enqueue(sample)
+        }
+    }
+
+    /// Calls `body` with the byte range of each NAL unit (start codes excluded). No allocation.
+    static func forEachNAL(_ b: UnsafeBufferPointer<UInt8>, _ body: (Range<Int>) -> Void) {
+        let n = b.count
+        var i = 0
+        var start = -1
+        while i + 2 < n {
+            if b[i] == 0, b[i + 1] == 0, b[i + 2] == 1 {
+                if start >= 0 {
+                    var end = i
+                    if end > start, b[end - 1] == 0 { end -= 1 }
+                    if end > start { body(start ..< end) }
+                }
+                i += 3
+                start = i
+            } else {
+                i += 1
             }
         }
-        if format == nil { buildFormat() }
-        guard !isConfig, !frameNALs.isEmpty, let format else { return }
-
-        var avcc = Data()
-        for nal in frameNALs {
-            avcc.append(be: UInt32(nal.count))
-            avcc.append(nal)
-        }
-        guard let sample = makeSample(avcc, format: format, isKey: isKey) else { return }
-        if layer.status == .failed { layer.flush() }
-        layer.enqueue(sample)
+        if start >= 0, start < n { body(start ..< n) }
     }
 
     func reset() {
@@ -68,16 +109,8 @@ final class VideoRenderer {
         layer.flush()
     }
 
-    private func makeSample(_ data: Data, format: CMVideoFormatDescription, isKey: Bool) -> CMSampleBuffer? {
-        var block: CMBlockBuffer?
-        let len = data.count
-        guard CMBlockBufferCreateWithMemoryBlock(allocator: kCFAllocatorDefault, memoryBlock: nil,
-                                                 blockLength: len, blockAllocator: kCFAllocatorDefault,
-                                                 customBlockSource: nil, offsetToData: 0, dataLength: len,
-                                                 flags: 0, blockBufferOut: &block) == noErr,
-              let block else { return nil }
-        data.withUnsafeBytes { _ = CMBlockBufferReplaceDataBytes(with: $0.baseAddress!, blockBuffer: block,
-                                                                 offsetIntoDestination: 0, dataLength: len) }
+    private func makeSample(_ block: CMBlockBuffer, size: Int, format: CMVideoFormatDescription, isKey: Bool) -> CMSampleBuffer? {
+        let len = size
         var sample: CMSampleBuffer?
         var size = len
         guard CMSampleBufferCreateReady(allocator: kCFAllocatorDefault, dataBuffer: block,
@@ -97,31 +130,5 @@ final class VideoRenderer {
             }
         }
         return sample
-    }
-
-    /// Splits an Annex-B byte stream on 00 00 01 / 00 00 00 01 start codes.
-    static func splitAnnexB(_ data: Data) -> [Data] {
-        var nals: [Data] = []
-        data.withUnsafeBytes { (raw: UnsafeRawBufferPointer) in
-            let b = raw.bindMemory(to: UInt8.self)
-            let n = b.count
-            var i = 0
-            var start = -1
-            while i + 2 < n {
-                if b[i] == 0, b[i + 1] == 0, b[i + 2] == 1 {
-                    if start >= 0 {
-                        var end = i
-                        if end > start, b[end - 1] == 0 { end -= 1 }
-                        if end > start { nals.append(Data(b[start ..< end])) }
-                    }
-                    i += 3
-                    start = i
-                } else {
-                    i += 1
-                }
-            }
-            if start >= 0, start < n { nals.append(Data(b[start ..< n])) }
-        }
-        return nals
     }
 }

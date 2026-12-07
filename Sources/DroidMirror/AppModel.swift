@@ -11,7 +11,9 @@ final class AppModel: ObservableObject {
         case failed(String)
     }
 
-    @Published var phase: Phase = .welcome
+    @Published var phase: Phase = .welcome {
+        didSet { if phase != oldValue { updateMacAwake() } }
+    }
     @Published var devices: [ADB.Device] = []
     @Published var deviceName = "Android"
     @Published var videoSize = CGSize(width: 1080, height: 2400)
@@ -25,6 +27,7 @@ final class AppModel: ObservableObject {
             UserDefaults.standard.set(caffeine, forKey: "caffeine")
             session?.setKeepAwake(caffeine)
             if caffeine, phoneAsleep { wake() }
+            updateMacAwake()
         }
     }
     @Published var setupError: String?
@@ -52,6 +55,20 @@ final class AppModel: ObservableObject {
     private var lastDevice: ADB.Device?
     private var wirelessTried = Set<String>()
     private var userSlept = false
+    private var macActivity: NSObjectProtocol?
+
+    /// Caffeine covers the Mac too: no display or idle sleep while a phone is being mirrored.
+    private func updateMacAwake() {
+        let want = caffeine && phase == .mirroring
+        if want, macActivity == nil {
+            macActivity = ProcessInfo.processInfo.beginActivity(
+                options: [.idleDisplaySleepDisabled, .idleSystemSleepDisabled, .userInitiated],
+                reason: "Mirroring \(deviceName) with Caffeine on")
+        } else if !want, let a = macActivity {
+            ProcessInfo.processInfo.endActivity(a)
+            macActivity = nil
+        }
+    }
     private var lastAutoWake = Date.distantPast
 
     /// One row per phone. A phone can be visible as USB, IP:port and mDNS name at once;
@@ -120,10 +137,20 @@ final class AppModel: ObservableObject {
         discoveryTask?.cancel()
         discoveryTask = Task { [weak self] in
             while !Task.isCancelled {
+                guard let self else { return }
+                // While mirroring nothing on screen needs the list; poll rarely and skip mDNS work.
+                if self.phase == .mirroring {
+                    try? await Task.sleep(nanoseconds: 10_000_000_000)
+                    if self.phase == .mirroring {
+                        let list = await ADB.devices()
+                        if list != self.devices { self.devices = list }
+                        continue
+                    }
+                }
                 await Pairing.reconnectKnown()
                 let list = await ADB.devices()
-                guard let self else { return }
-                self.devices = list
+                // Publishing an identical array still redraws every observer; only publish real changes.
+                if list != self.devices { self.devices = list }
                 await self.autoSwitchUSBToWireless(list)
                 if !self.autoConnectTried, self.phase == .welcome,
                    let last = self.phones.first(where: { $0.isReady && ($0.serial == self.lastSerial || $0.model == self.lastSerial) }) {
