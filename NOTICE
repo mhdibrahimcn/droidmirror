@@ -1,0 +1,10 @@
+DroidMirror bundles the following third-party components:
+
+scrcpy server — Copyright (C) 2018 Genymobile, Copyright (C) 2018-2026 Romain Vimont
+Licensed under the Apache License, Version 2.0. https://github.com/Genymobile/scrcpy
+
+Android Debug Bridge (adb) — Copyright (C) The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+
+Android robot — The Android robot is reproduced or modified from work created and shared by Google
+and used according to terms described in the Creative Commons 3.0 Attribution License.
