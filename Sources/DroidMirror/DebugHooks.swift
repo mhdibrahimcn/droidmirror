@@ -37,6 +37,7 @@ enum DebugHooks {
         case "recents": model.appSwitcher()
         case "back": model.back()
         case "power": model.power()
+        case "screenshot": model.screenshot()
         case "wake": model.wake()
         case "connect": if let d = model.devices.first { model.connect(d) }
         case "disconnect": model.disconnect()

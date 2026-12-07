@@ -6,6 +6,7 @@ import SwiftUI
 struct RootView: View {
     @ObservedObject var model: AppModel
     @State private var hovering = ProcessInfo.processInfo.environment["DM_SHOW_CONTROLS"] != nil
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var cornerRadius: CGFloat { model.phoneSize.width * 0.115 }
 
@@ -23,6 +24,16 @@ struct RootView: View {
                     if model.phoneAsleep {
                         SleepOverlay(name: model.deviceName) { model.wake() }
                             .transition(.opacity)
+                    }
+                    ShutterFlash(count: model.flashCount)
+                    if let shot = model.screenshotPreview {
+                        ScreenshotThumbnail(model: model, shot: shot, width: model.phoneSize.width * 0.34)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                            .transition(reduceMotion ? .opacity : .asymmetric(
+                                insertion: .scale(scale: 0.8, anchor: .bottomTrailing).combined(with: .opacity)
+                                    .combined(with: .offset(x: 16, y: 16)),
+                                removal: .opacity.combined(with: .offset(x: 30))))
                     }
                 case .connecting(let name):
                     ConnectingView(name: name)
@@ -44,6 +55,8 @@ struct RootView: View {
             .shadow(color: .black.opacity(0.35), radius: 18, y: 8)
             .animation(.spring(response: 0.42, dampingFraction: 0.86), value: model.phase)
             .animation(.easeOut(duration: 0.25), value: model.phoneAsleep)
+            .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.4, bounce: 0.22),
+                       value: model.screenshotPreview?.id)
 
             SideControls(model: model)
                 .opacity(model.phase == .mirroring && hovering ? 1 : 0)
@@ -101,7 +114,21 @@ struct SideControls: View {
             SideButton(symbol: "speaker.wave.1.fill", help: "Volume Down  ⌥⌘↓") { model.volume(up: false) }
             Divider().frame(width: 22).padding(.vertical, 4)
             SideButton(symbol: "rotate.right", help: "Rotate") { model.rotate() }
-            SideButton(symbol: "camera", help: "Screenshot to Desktop") { model.screenshot() }
+            SideButton(symbol: "camera", help: "Screenshot  ⇧⌘S  (right-click for options)") { model.screenshot() }
+                .contextMenu {
+                    ForEach(AppModel.ScreenshotAction.allCases, id: \.self) { action in
+                        Button {
+                            model.screenshotAction = action
+                            model.screenshot(action)
+                        } label: {
+                            if model.screenshotAction == action {
+                                Label(action.title, systemImage: "checkmark")
+                            } else {
+                                Text(action.title)
+                            }
+                        }
+                    }
+                }
             Divider().frame(width: 22).padding(.vertical, 4)
             SideButton(symbol: "chevron.backward", help: "Back  ⌘[") { model.back() }
             SideButton(symbol: "circle", help: "Home  ⌘1") { model.home() }

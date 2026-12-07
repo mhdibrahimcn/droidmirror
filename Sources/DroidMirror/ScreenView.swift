@@ -42,6 +42,19 @@ final class ScreenNSView: NSView {
         CATransaction.commit()
     }
 
+    /// The frame currently shown, grabbed from our own window (instant; no screen-recording permission).
+    func snapshotImage() -> NSImage? {
+        guard let window, let screen = window.screen ?? NSScreen.screens.first else { return nil }
+        let inWindow = convert(bounds, to: nil)
+        let onScreen = window.convertToScreen(inWindow)
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? screen.frame.height
+        let cgRect = CGRect(x: onScreen.minX, y: primaryHeight - onScreen.maxY,
+                            width: onScreen.width, height: onScreen.height)
+        guard let cg = CGWindowListCreateImage(cgRect, .optionIncludingWindow, CGWindowID(window.windowNumber),
+                                               [.boundsIgnoreFraming, .bestResolution]) else { return nil }
+        return NSImage(cgImage: cg, size: bounds.size)
+    }
+
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         window?.makeFirstResponder(self)
@@ -168,12 +181,14 @@ struct ScreenView: NSViewRepresentable {
     func makeNSView(context: Context) -> ScreenNSView {
         let v = ScreenNSView()
         v.model = model
+        model.screenView = v
         v.session = session
         return v
     }
 
     func updateNSView(_ v: ScreenNSView, context: Context) {
         v.model = model
+        model.screenView = v
         v.session = session
     }
 }

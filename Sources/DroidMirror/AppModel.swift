@@ -371,19 +371,112 @@ final class AppModel: ObservableObject {
     }
     func rotate() { session?.send(Control.rotate) }
 
-    /// Saves a PNG of the phone screen to the Desktop and reveals it.
-    func screenshot() {
-        guard let serial = session?.serial else { return }
-        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let url = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Desktop/\(deviceName) \(f.string(from: Date())).png")
-        Task {
-            if await ADB.run(["-s", serial, "exec-out", "screencap", "-p"], toFile: url.path) {
-                NSSound(named: "Grab")?.play()
-                NSWorkspace.shared.activateFileViewerSelecting([url])
+    // MARK: Screenshots (macOS-style: shutter, flash, floating thumbnail)
+
+    enum ScreenshotAction: String, CaseIterable {
+        case copy, save, both
+        var title: String {
+            switch self {
+            case .copy: "Copy to Clipboard"
+            case .save: "Save to Desktop"
+            case .both: "Copy and Save"
             }
         }
     }
+
+    struct Screenshot: Identifiable, Equatable {
+        var id = UUID()
+        let url: URL          // temp file, named like the final Desktop file so drags look right
+        let image: NSImage
+        var savedURL: URL?
+        static func == (a: Self, b: Self) -> Bool { a.id == b.id && a.savedURL == b.savedURL }
+    }
+
+    @AppStorage("screenshotAction") var screenshotActionRaw = ScreenshotAction.copy.rawValue
+    var screenshotAction: ScreenshotAction {
+        get { ScreenshotAction(rawValue: screenshotActionRaw) ?? .copy }
+        set { screenshotActionRaw = newValue.rawValue; objectWillChange.send() }
+    }
+    @Published var screenshotPreview: Screenshot?
+    @Published var flashCount = 0
+    weak var screenView: ScreenNSView?
+
+    /// Takes a screenshot. The clipboard always gets a copy unless the action is save-only.
+    func screenshot(_ action: ScreenshotAction? = nil) {
+        guard let serial = session?.serial else { return }
+        let action = action ?? screenshotAction
+        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
+        let name = "\(deviceName) \(f.string(from: Date())).png"
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("DroidMirror Screenshots")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let tmp = dir.appendingPathComponent(name)
+        screenshotPreview = nil
+
+        // 1. Instant: the frame already on screen (our own window, no permission needed).
+        guard let quick = screenView?.snapshotImage(), let quickData = quick.pngData() else { return }
+        try? quickData.write(to: tmp)
+        NSSound(named: "Grab")?.play()
+        flashCount += 1
+        if action != .save { putOnClipboard(quick, png: quickData) }
+        var shot = Screenshot(url: tmp, image: quick)
+        if action != .copy { shot.savedURL = saveToDesktop(tmp, reveal: false) }
+        screenshotPreview = shot
+        let shotID = shot.id
+        let clipboardCount = NSPasteboard.general.changeCount
+
+        // 2. Upgrade to the phone's full-resolution PNG when it arrives (a few seconds over Wi-Fi).
+        let full = dir.appendingPathComponent(".full-" + name)
+        Task {
+            guard await ADB.run(["-s", serial, "exec-out", "screencap", "-p"], toFile: full.path),
+                  let data = try? Data(contentsOf: full), let image = NSImage(data: data) else { return }
+            _ = try? FileManager.default.replaceItemAt(tmp, withItemAt: full)
+            if action != .save, NSPasteboard.general.changeCount == clipboardCount {
+                putOnClipboard(image, png: data)
+            }
+            if let saved = shot.savedURL { try? data.write(to: saved) }
+            if screenshotPreview?.id == shotID {
+                screenshotPreview = Screenshot(id: shotID, url: tmp, image: image, savedURL: screenshotPreview?.savedURL)
+            }
+        }
+    }
+
+    private func putOnClipboard(_ image: NSImage, png: Data) {
+        let pb = NSPasteboard.general
+        pb.clearContents()
+        pb.writeObjects([image])
+        pb.setData(png, forType: .png)
+        lastPasteboardCount = pb.changeCount // don't echo the image back to the phone
+    }
+
+    @discardableResult
+    private func saveToDesktop(_ file: URL, reveal: Bool) -> URL? {
+        let dest = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Desktop").appendingPathComponent(file.lastPathComponent)
+        try? FileManager.default.removeItem(at: dest)
+        guard (try? FileManager.default.copyItem(at: file, to: dest)) != nil else { return nil }
+        if reveal { NSWorkspace.shared.activateFileViewerSelecting([dest]) }
+        return dest
+    }
+
+    func saveScreenshot() {
+        guard var shot = screenshotPreview else { return }
+        if shot.savedURL == nil { shot.savedURL = saveToDesktop(shot.url, reveal: true) }
+        else if let u = shot.savedURL { NSWorkspace.shared.activateFileViewerSelecting([u]) }
+        screenshotPreview = nil
+    }
+
+    func openScreenshot() {
+        guard let shot = screenshotPreview else { return }
+        let file = shot.savedURL ?? shot.url
+        if let preview = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.Preview") {
+            NSWorkspace.shared.open([file], withApplicationAt: preview, configuration: NSWorkspace.OpenConfiguration())
+        } else {
+            NSWorkspace.shared.open(file)
+        }
+        screenshotPreview = nil
+    }
+
+    func dismissScreenshot() { screenshotPreview = nil }
 
     func volume(up: Bool) { session?.press(up ? Control.Key.volumeUp : Control.Key.volumeDown) }
 

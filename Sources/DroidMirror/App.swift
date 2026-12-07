@@ -57,6 +57,10 @@ struct MirrorCommands: Commands {
             Toggle("Keep Phone Awake (Caffeine)", isOn: $model.caffeine)
                 .keyboardShortcut("k", modifiers: [.command, .shift])
             Divider()
+            Button("Take Screenshot") { model.screenshot() }
+                .keyboardShortcut("s", modifiers: [.command, .shift])
+                .disabled(model.phase != .mirroring)
+            Divider()
             Button("Volume Up") { model.volume(up: true) }.keyboardShortcut(.upArrow, modifiers: [.command, .option])
             Button("Volume Down") { model.volume(up: false) }.keyboardShortcut(.downArrow, modifiers: [.command, .option])
             Divider()
