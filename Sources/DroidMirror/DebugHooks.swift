@@ -19,13 +19,13 @@ enum DebugHooks {
                 MainActor.assumeIsolated {
                     guard let s = try? String(contentsOfFile: cmdFile, encoding: .utf8), !s.isEmpty else { return }
                     try? "".write(toFile: cmdFile, atomically: true, encoding: .utf8)
-                    for line in s.split(separator: "\n") { run(String(line), model: model) }
+                    for line in s.split(separator: "\n") { run(String(line), model: model, cmdPath: cmdFile) }
                 }
             }
         }
     }
 
-    private static func run(_ line: String, model: AppModel) {
+    private static func run(_ line: String, model: AppModel, cmdPath: String) {
         let p = line.split(separator: " ").map(String.init)
         NSLog("DM_CMD \(line) phase=\(model.phase)")
         guard let cmd = p.first else { return }
@@ -37,6 +37,18 @@ enum DebugHooks {
         case "recents": model.appSwitcher()
         case "back": model.back()
         case "power": model.power()
+        case "dumpwin":
+            var out = ""
+            for w in NSApp.windows where w.isVisible {
+                out += "WIN \(type(of: w)) opaque=\(w.isOpaque) bg=\(w.backgroundColor) shadow=\(w.hasShadow) frame=\(w.frame)\n"
+                func walk(_ v: NSView, _ d: Int) {
+                    let bg = v.layer?.backgroundColor.map { "\($0)" } ?? "-"
+                    out += String(repeating: "  ", count: d) + "\(type(of: v)) opaque=\(v.isOpaque) hidden=\(v.isHidden) layerBG=\(bg) \(v.frame)\n"
+                    v.subviews.forEach { walk($0, d + 1) }
+                }
+                if let root = w.contentView?.superview { walk(root, 0) }
+            }
+            try? out.write(toFile: cmdPath + ".out", atomically: true, encoding: .utf8)
         case "screenshot": model.screenshot()
         case "wake": model.wake()
         case "connect": if let d = model.devices.first { model.connect(d) }
@@ -66,7 +78,7 @@ enum DebugHooks {
     private static func snapshot(to dir: String) {
         guard let win = NSApp.windows.first(where: { $0.isVisible && $0.frame.height > 300 }) else { return }
         guard let cg = CGWindowListCreateImage(.null, .optionIncludingWindow, CGWindowID(win.windowNumber),
-                                               [.boundsIgnoreFraming, .bestResolution]) else { return }
+                                               [.bestResolution]) else { return } // includes the native shadow
         let rep = NSBitmapImageRep(cgImage: cg)
         try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/window.png"))
     }

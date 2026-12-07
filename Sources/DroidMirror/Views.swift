@@ -52,9 +52,11 @@ struct RootView: View {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(.white.opacity(0.14), lineWidth: 1)
             )
-            .shadow(color: .black.opacity(0.35), radius: 18, y: 8)
             .animation(.spring(response: 0.42, dampingFraction: 0.86), value: model.phase)
             .animation(.easeOut(duration: 0.25), value: model.phoneAsleep)
+            // Two-layer shadow like a macOS window: a tight contact edge plus a soft ambient falloff.
+            .shadow(color: .black.opacity(0.22), radius: 1.5, y: 1)
+            .shadow(color: .black.opacity(0.30), radius: 22, y: 14)
             .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.4, bounce: 0.22),
                        value: model.screenshotPreview?.id)
 
@@ -65,9 +67,11 @@ struct RootView: View {
                 .allowsHitTesting(model.phase == .mirroring)
             }
         }
-        .padding(.horizontal, 22)
-        .padding(.top, 6)
-        .padding(.bottom, 30)
+        // Room for the shadow so it fades out fully instead of being clipped at the window edge.
+        .padding(.horizontal, 44)
+        .padding(.top, 20)
+        .padding(.bottom, 64)
+        .modifier(ClearWindowBackground())
         .fixedSize()
         .onHover { if ProcessInfo.processInfo.environment["DM_SHOW_CONTROLS"] == nil { hovering = $0 } }
         .background(WindowConfigurator { model.disconnect() })
@@ -668,7 +672,13 @@ struct WindowConfigurator: NSViewRepresentable {
                                                    queue: .main) { _ in onClose() }
             w.isOpaque = false
             w.backgroundColor = .clear
-            w.hasShadow = false
+            w.hasShadow = false // the phone draws its own shadow; a native one would outline the transparent padding
+            // macOS 14 fallback: hide any background effect view SwiftUI inserted behind the content.
+            func clear(_ v: NSView) {
+                if let fx = v as? NSVisualEffectView { fx.isHidden = true }
+                v.subviews.forEach(clear)
+            }
+            if let root = w.contentView?.superview { clear(root) }
             w.titlebarAppearsTransparent = true
             w.titleVisibility = .hidden
             w.styleMask.insert(.fullSizeContentView)
@@ -682,4 +692,15 @@ struct WindowConfigurator: NSViewRepresentable {
     }
 
     func updateNSView(_ nsView: NSView, context: Context) {}
+}
+
+/// SwiftUI gives hidden-title-bar windows their own opaque background; remove it so only the phone shows.
+struct ClearWindowBackground: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(macOS 15.0, *) {
+            content.containerBackground(.clear, for: .window)
+        } else {
+            content
+        }
+    }
 }
