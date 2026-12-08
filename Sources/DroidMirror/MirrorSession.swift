@@ -36,9 +36,33 @@ final class MirrorSession {
     private let frameLock = NSLock()
     private var lastFrame = CFAbsoluteTimeGetCurrent()
 
-    /// The encoder repeats frames every 100 ms while the panel is on, so a gap means the phone slept.
-    var isAsleep: Bool {
+    /// No video for a while. Only a hint: a still screen can pause the encoder for seconds, so
+    /// confirm with `queryPower()` before treating the phone as asleep.
+    var framesStalled: Bool {
         frameLock.withLock { CFAbsoluteTimeGetCurrent() - lastFrame > 1.2 }
+    }
+
+    struct PowerState {
+        var asleep: Bool
+        /// Why it last went to sleep: "timeout", "power_button", "sleep_button", …
+        var sleepReason: String?
+    }
+
+    /// Asks the phone's power service whether it is asleep, and why. nil if it didn't answer.
+    func queryPower() async -> PowerState? {
+        // Full grep (no -m1): stopping early breaks dumpsys's pipe and adds an error line.
+        let r = await ADB.run(["-s", serial, "shell", "dumpsys power | grep -E 'mWakefulness=|mLastSleepReason='"],
+                              timeout: 5)
+        func value(_ key: String) -> String? {
+            for line in r.output.split(whereSeparator: \.isNewline) {
+                guard let eq = line.firstIndex(of: "="), line[..<eq].hasSuffix(key) else { continue }
+                let v = line[line.index(after: eq)...].trimmingCharacters(in: .whitespaces)
+                if !v.isEmpty, Int(v) == nil { return v }   // skip the numeric proto copy
+            }
+            return nil
+        }
+        guard let state = value("mWakefulness") else { return nil }
+        return PowerState(asleep: state == "Asleep" || state == "Dozing", sleepReason: value("mLastSleepReason"))
     }
 
     /// Toggles caffeine mid-session (the server still restores the original value on exit).
@@ -52,8 +76,11 @@ final class MirrorSession {
     func wake() {
         press(Control.Key.wakeup)
         if options.screenOff {
-            DispatchQueue.global().asyncAfter(deadline: .now() + 1.0) { [weak self] in
-                self?.send(Control.setDisplayPower(false))
+            // Blank the panel again as soon as it lights, and once more after the unlock animation.
+            for delay in [0.35, 1.2] {
+                DispatchQueue.global().asyncAfter(deadline: .now() + delay) { [weak self] in
+                    self?.send(Control.setDisplayPower(false))
+                }
             }
         }
     }

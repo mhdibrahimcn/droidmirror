@@ -79,8 +79,8 @@ final class ScreenNSView: NSView {
 
     override func mouseDown(with event: NSEvent) {
         window?.makeFirstResponder(self)
-        if session?.isAsleep == true {
-            session?.wake()
+        if model?.phoneAsleep == true {
+            model?.wake()
             return
         }
         touchDown = true

@@ -70,6 +70,42 @@ final class AppModel: ObservableObject {
         }
     }
     private var lastAutoWake = Date.distantPast
+    private var lastSleepCheck = Date.distantPast
+    private var sleepCheckRunning = false
+
+    /// Frames stopping is only a hint (a still screen pauses the encoder too), so the phone's power
+    /// service decides. Waking an awake phone would flash its screen on and off.
+    private func checkSleep() {
+        guard phase == .mirroring, let s = session, s.framesStalled else {
+            if phoneAsleep { phoneAsleep = false }
+            return
+        }
+        guard !sleepCheckRunning, Date().timeIntervalSince(lastSleepCheck) > 2.5 else { return }
+        sleepCheckRunning = true
+        lastSleepCheck = Date()
+        Task {
+            let power = await s.queryPower()
+            sleepCheckRunning = false
+            guard session === s, phase == .mirroring else { return }
+            let asleep = power?.asleep ?? false
+            if asleep != phoneAsleep { phoneAsleep = asleep }
+            guard asleep, caffeine, !userSlept else { return }
+            // Caffeine = always on, but only against the idle timeout: a power-button press means off.
+            guard power?.sleepReason == "timeout" || power?.sleepReason == "inattentive" else {
+                userSlept = true
+                return
+            }
+            // A locked phone's lock screen sleeps it after 10 s whatever the timeout is. If it dozed
+            // off again right after we woke it, stop instead of flashing the screen on and off;
+            // the "click to wake" card takes over.
+            guard Date().timeIntervalSince(lastAutoWake) > 30 else {
+                userSlept = true
+                return
+            }
+            lastAutoWake = Date()
+            s.wake()
+        }
+    }
 
     /// One row per phone. A phone can be visible as USB, IP:port and mDNS name at once;
     /// prefer ready > Wi-Fi > stable mDNS name (survives DHCP address changes).
@@ -119,14 +155,7 @@ final class AppModel: ObservableObject {
         Timer.scheduledTimer(withTimeInterval: 0.4, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
-                let asleep = self.phase == .mirroring && (self.session?.isAsleep ?? false)
-                if asleep != self.phoneAsleep { self.phoneAsleep = asleep }
-                // Caffeine = always on: wake the phone whenever it dozes off, unless the user slept it.
-                if asleep, self.caffeine, !self.userSlept,
-                   Date().timeIntervalSince(self.lastAutoWake) > 3 {
-                    self.lastAutoWake = Date()
-                    self.session?.wake()
-                }
+                self.checkSleep()
             }
         }
     }
@@ -262,6 +291,7 @@ final class AppModel: ObservableObject {
         lastSerial = device.model
         lastDevice = device
         userSlept = false
+        lastAutoWake = Date()   // starting a session powers the screen on, which counts as a wake
 
         var opts = MirrorSession.Options()
         opts.audio = audioEnabled
