@@ -17,6 +17,7 @@ final class MirrorSession {
     static let neverSleepMs = Int(Int32.max)
     /// The phone's own screen timeout, read before we touch it. The server restores it on exit.
     private var originalTimeoutMs = 60_000
+    private var scid = ""
 
     static let serverVersion = "4.1"
     private static let devicePath = "/data/local/tmp/droidmirror-server.jar"
@@ -106,13 +107,31 @@ final class MirrorSession {
         let push = await ADB.run(["-s", serial, "push", jar, Self.devicePath], timeout: 30)
         guard push.ok else { throw MirrorError.pushFailed(push.output.trimmingCharacters(in: .whitespacesAndNewlines)) }
 
+        // A server left over from a session that didn't end cleanly (app killed, Wi-Fi dropped while the
+        // phone slept) still holds "never sleep". Stop it; its clean-up restores the real timeout.
+        // Its `sh` wrapper ignores SIGTERM, so signal the server itself (the wrapper's child).
+        _ = await ADB.run(["-s", serial, "shell",
+                           "k=0; for p in $(pgrep -f '[d]roidmirror-server.jar'); do pkill -P $p && k=1; done; "
+                           + "[ $k = 1 ] && sleep 0.8; true"], timeout: 8)
+
         let current = await ADB.run(["-s", serial, "shell", "settings", "get", "system", "screen_off_timeout"])
+        let savedKey = "phoneScreenOffTimeoutMs"
         if let ms = Int(current.output.trimmingCharacters(in: .whitespacesAndNewlines)), ms > 0, ms < Self.neverSleepMs {
             originalTimeoutMs = ms
+            UserDefaults.standard.set(ms, forKey: savedKey)
+        } else {
+            // Still "never" from an older build: put back the last real value so clean-up restores it.
+            let saved = UserDefaults.standard.integer(forKey: savedKey)
+            if saved > 0 { originalTimeoutMs = saved }
+            _ = await ADB.run(["-s", serial, "shell", "settings", "put", "system", "screen_off_timeout",
+                               "\(originalTimeoutMs)"])
         }
 
+        // stop() may have been called while we waited (e.g. a second connect replaced this session).
+        if stateLock.withLock({ stopped }) { throw CancellationError() }
+
         let scid = String(format: "%08x", UInt32.random(in: 0 ..< 0x7FFF_FFFF))
-        port = UInt16.random(in: 27200 ..< 27900)
+        let port = UInt16.random(in: 27200 ..< 27900)
         let fwd = await ADB.run(["-s", serial, "forward", "tcp:\(port)", "localabstract:scrcpy_\(scid)"])
         guard fwd.ok else { throw MirrorError.pushFailed(fwd.output) }
 
@@ -128,8 +147,20 @@ final class MirrorSession {
         } else {
             args += ["audio=false"]
         }
-        server = try ADB.spawn(args) { [weak self] _ in
-            self?.finish(MirrorError.protocolError("The phone ended the session."))
+        // Launch under the lock so finish() either sees the server (and kills it) or stops us first;
+        // a server started after stop() would hold "never sleep" with nobody to end it.
+        let launched: Bool = try stateLock.withLock {
+            guard !stopped else { return false }
+            self.scid = scid
+            self.port = port
+            server = try ADB.spawn(args) { [weak self] _ in
+                self?.finish(MirrorError.protocolError("The phone ended the session."))
+            }
+            return true
+        }
+        guard launched else {
+            _ = await ADB.run(["-s", serial, "forward", "--remove", "tcp:\(port)"])
+            throw CancellationError()
         }
 
         try await openSockets()
@@ -157,6 +188,15 @@ final class MirrorSession {
         }
         videoSocket?.close(); audioSocket?.close(); controlSocket?.close()
         server?.terminate()
+        // Closing the sockets doesn't always end the server while the phone sleeps. Kill it so its
+        // clean-up runs (restores the screen timeout and display power). A detached process, so
+        // this still happens when the app is quitting.
+        if let exe = ADB.executable, !scid.isEmpty {
+            let kill = Process()
+            kill.executableURL = URL(fileURLWithPath: exe)
+            kill.arguments = ["-s", serial, "shell", "pkill -f '[s]cid=\(scid)'"]
+            try? kill.run()
+        }
         audio.stop()
         let serial = serial, port = port
         Task.detached { await ADB.run(["-s", serial, "forward", "--remove", "tcp:\(port)"]) }
